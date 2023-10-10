@@ -1,0 +1,11 @@
+{
+  "title": "Proyecto Base",
+  "home_title": "Inicio",
+  "detail_title": "Detalle",
+  "album": "Album: {}",
+  "like_button": "Me gusta {}",
+  "dislike_button": "No me gusta {}",
+  "tap_counter": "Contador de clicks",
+  "generic_error_title": "Ocurrió un error",
+  "generic_error_description": "Reintente mas tarde"
+}
