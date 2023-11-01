@@ -1,31 +1,29 @@
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:template/src/flows/home/states/HomeDestination.dart';
-
 import '../../../core/base/BaseStateNotifier.dart';
 import '../../../core/base_widgets/ContentStateWidget.dart';
 import '../../../models/Photo.dart';
-import '../../../repositories/HomeRepository.dart';
+import '../../../use_cases/GetPhotoUseCase.dart';
 import '../../../widgets/others/countertap/CounterTapProvider.dart';
 import '../states/HomeAction.dart';
 import '../states/HomeState.dart';
 
 class HomeProvider extends BaseStateNotifier<HomeState, HomeAction> {
   late CounterTapProvider _counterTapProvider;
-  late IHomeRepository _homeRepository;
+  late GetPhotoUseCase getPhotoUseCase;
 
   HomeProvider({
+    required this.getPhotoUseCase,
     required CounterTapProvider counterTapProvider,
-    required IHomeRepository homeRepository,
     required Ref ref,
   }) : super(state: const HomeState(), ref: ref) {
     _counterTapProvider = counterTapProvider;
-    _homeRepository = homeRepository;
     init();
   }
 
   void init() async {
     super.callService<List<Photo>>(
-      service: () => _homeRepository.getPhotos(),
+      service: () => getPhotoUseCase(),
       onSuccess: (photos) {
         sendAction(
           action: HomeAction.load(photos: photos),
@@ -87,7 +85,7 @@ final homeProvider = StateNotifierProvider<HomeProvider, HomeState>(
   (ref) {
     return HomeProvider(
       counterTapProvider: ref.watch(counterTapProvider.notifier),
-      homeRepository: ref.watch(homeRepositoryProvider),
+      getPhotoUseCase: ref.watch(getPhotoUseCase),
       ref: ref,
     );
   },

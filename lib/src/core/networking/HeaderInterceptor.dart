@@ -9,7 +9,7 @@ class HeaderInterceptor extends InterceptorsWrapper {
   late PreferencesManager _preferences;
 
   HeaderInterceptor(PreferencesManager preferencesManager) {
-    this._preferences = preferencesManager;
+    _preferences = preferencesManager;
   }
 
   static const String _AUTH_HEADER = "Authorization";

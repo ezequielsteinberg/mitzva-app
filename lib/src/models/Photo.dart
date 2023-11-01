@@ -1,8 +1,18 @@
+import 'package:json_annotation/json_annotation.dart';
+
+part 'Photo.g.dart';
+
+@JsonSerializable()
 class Photo {
+  @JsonKey(name: 'albumId')
   late int albumId;
+  @JsonKey(name: 'id')
   late int id;
+  @JsonKey(name: 'title')
   late String title;
+  @JsonKey(name: 'url')
   late String url;
+  @JsonKey(name: 'thumbnailUrl')
   late String thumbnailUrl;
 
   Photo({
@@ -13,21 +23,7 @@ class Photo {
     required this.thumbnailUrl,
   });
 
-  Photo.fromJson(Map<String, dynamic> json) {
-    albumId = json['albumId'];
-    id = json['id'];
-    title = json['title'];
-    url = json['url'];
-    thumbnailUrl = json['thumbnailUrl'];
-  }
+  factory Photo.fromJson(Map<String, dynamic> json) => _$PhotoFromJson(json);
 
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data['albumId'] = albumId;
-    data['id'] = id;
-    data['title'] = title;
-    data['url'] = url;
-    data['thumbnailUrl'] = thumbnailUrl;
-    return data;
-  }
+  Map<String, dynamic> toJson() => _$PhotoToJson(this);
 }
