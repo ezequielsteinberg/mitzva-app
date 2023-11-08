@@ -1,26 +1,25 @@
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:template/src/core/base_widgets/ContentStateWidget.dart';
 import 'package:template/src/flows/detail/states/DetailAction.dart';
-
+import 'package:template/src/use_cases/GetPhotoByIdUseCase.dart';
 import '../../../core/base/BaseStateNotifier.dart';
 import '../../../models/Photo.dart';
-import '../../../repositories/HomeRepository.dart';
 import '../states/DetailState.dart';
 
 class DetailProvider extends BaseStateNotifier<DetailState, DetailAction> {
-  late IHomeRepository _homeRepository;
+  late GetPhotoByIdUseCase getPhotoByIdUseCase;
 
-  DetailProvider({required IHomeRepository homeRepository, required Ref ref})
-      : super(
+  DetailProvider({
+    required this.getPhotoByIdUseCase,
+    required Ref ref,
+  }) : super(
           state: const DetailState(),
           ref: ref,
-        ) {
-    _homeRepository = homeRepository;
-  }
+        );
 
   void init(int id) async {
     super.callService<Photo>(
-      service: () => _homeRepository.getById(id),
+      service: () => getPhotoByIdUseCase(id),
       onSuccess: (photo) {
         sendAction(
           action: DetailAction.loadPhoto(photo: photo),
@@ -77,5 +76,7 @@ class DetailProvider extends BaseStateNotifier<DetailState, DetailAction> {
 final detailProvider =
     StateNotifierProvider.autoDispose<DetailProvider, DetailState>(
   (ref) => DetailProvider(
-      homeRepository: ref.watch(homeRepositoryProvider), ref: ref),
+    getPhotoByIdUseCase: ref.watch(getPhotoByIdUseCase),
+    ref: ref,
+  ),
 );
