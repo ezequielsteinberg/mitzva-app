@@ -15,7 +15,7 @@ class GetPhotoUseCase {
     try {
       final result = await photoService.getPhotos();
       return right(result);
-    } on DioError catch (exception) {
+    } on DioException catch (exception) {
       return left(
         HttpError.dioError(
           exception,

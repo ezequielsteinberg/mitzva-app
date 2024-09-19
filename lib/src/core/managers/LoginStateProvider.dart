@@ -5,7 +5,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'PreferencesManager.dart';
 
 class LoginStateProvider extends ChangeNotifier {
-  PreferencesManager _preferencesManager;
+  final PreferencesManager _preferencesManager;
 
   LoginStateProvider(this._preferencesManager);
 

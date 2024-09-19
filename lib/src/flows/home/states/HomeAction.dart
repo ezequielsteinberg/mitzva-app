@@ -4,7 +4,7 @@ import 'package:template/src/flows/home/states/HomeDestination.dart';
 
 import '../../../models/Photo.dart';
 
-part "HomeAction.freezed.dart";
+part 'HomeAction.freezed.dart';
 
 @freezed
 abstract class HomeAction with _$HomeAction {

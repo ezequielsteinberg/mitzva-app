@@ -8,9 +8,9 @@ import 'package:template/src/core/managers/PreferencesManager.dart';
 import 'package:template/src/core/navigation/NavigationManager.dart';
 import 'package:flutter/foundation.dart' show kReleaseMode;
 
-const _DOTENV_DEBUG = "assets/env/.env.debug";
-const _DOTENV_RELEASE = "assets/env/.env.release";
-const _TRANSLATIONS_PATH = "assets/translations";
+const _DOTENV_DEBUG = 'assets/env/.env.debug';
+const _DOTENV_RELEASE = 'assets/env/.env.release';
+const _TRANSLATIONS_PATH = 'assets/translations';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -20,7 +20,9 @@ void main() async {
 
   runApp(
     _setupRiverpod(
-      easyLocalization: _setupEasyLocalization(app: MyApp()),
+      easyLocalization: _setupEasyLocalization(
+        app: const MyApp(),
+      ),
       sharedPreferences: sharedPreferences,
     ),
   );
@@ -52,6 +54,10 @@ Widget _setupEasyLocalization({required Widget app}) {
 }
 
 class MyApp extends HookConsumerWidget {
+  const MyApp({
+    super.key,
+  });
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return MaterialApp.router(

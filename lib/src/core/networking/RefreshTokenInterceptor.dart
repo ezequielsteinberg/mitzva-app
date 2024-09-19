@@ -10,13 +10,13 @@ import 'RefreshTokenRepository.dart';
 
 class RefreshTokenInterceptor extends InterceptorsWrapper {
   final responseCodeRefreshToken = [401, 403];
-  late Client _client;
-  late RefreshTokenRepository _refreshTokenRepository;
+  late final Client _client;
+  late final RefreshTokenRepository _refreshTokenRepository;
 
   RefreshTokenInterceptor(this._client, this._refreshTokenRepository);
 
   @override
-  void onError(DioError error, ErrorInterceptorHandler handler) async {
+  void onError(DioException error, ErrorInterceptorHandler handler) async {
     if (_requireRefreshToken(error.response?.statusCode)) {
       RequestOptions requestOptions = error.requestOptions;
 

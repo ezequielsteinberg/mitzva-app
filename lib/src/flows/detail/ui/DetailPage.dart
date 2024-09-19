@@ -17,7 +17,10 @@ import '../states/DetailState.dart';
 class DetailPage extends StatefulHookConsumerWidget {
   late int id;
 
-  DetailPage({required this.id});
+  DetailPage({
+    super.key,
+    required this.id,
+  });
 
   @override
   ConsumerState<ConsumerStatefulWidget> createState() => _DetailPageState();
@@ -38,7 +41,9 @@ class _DetailPageState extends BaseConsumerState<DetailPage> {
       child: ContentStateWidget(
         state: state.contentState,
         appBar: AppBar(
-          title: AppBarText("detail_title".tr()),
+          title: AppBarText(
+            'detail_title'.tr(),
+          ),
           backgroundColor: AppColors.background,
           elevation: AppDimens.elevationMin,
           automaticallyImplyLeading: false,
@@ -63,7 +68,9 @@ class _DetailPageState extends BaseConsumerState<DetailPage> {
 class _DetailContent extends BaseHookConsumer {
   late DetailState detailState;
 
-  _DetailContent({Key? key, required this.detailState});
+  _DetailContent({
+    required this.detailState,
+  });
 
   @override
   Widget buildView(BuildContext context, WidgetRef ref) {
@@ -71,7 +78,7 @@ class _DetailContent extends BaseHookConsumer {
 
     return Column(
       children: [
-        CounterTapWidget(),
+        const CounterTapWidget(),
         if (photo != null)
           PhotoCardWidget(
             photo: photo,
@@ -91,7 +98,7 @@ class _DetailContent extends BaseHookConsumer {
           },
           style: const ButtonStyle(),
           child: Text(
-            "dislike_button".tr(
+            'dislike_button'.tr(
               args: [
                 detailState.unLike.toString(),
               ],
@@ -106,7 +113,7 @@ class _DetailContent extends BaseHookConsumer {
             ref.read(detailProvider.notifier).addLike();
           },
           child: Text(
-            "like_button".tr(
+            'like_button'.tr(
               args: [
                 detailState.like.toString(),
               ],

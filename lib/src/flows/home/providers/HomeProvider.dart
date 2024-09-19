@@ -15,8 +15,10 @@ class HomeProvider extends BaseStateNotifier<HomeState, HomeAction> {
   HomeProvider({
     required this.getPhotoUseCase,
     required CounterTapProvider counterTapProvider,
-    required Ref ref,
-  }) : super(state: const HomeState(), ref: ref) {
+    required super.ref,
+  }) : super(
+          state: const HomeState(),
+        ) {
     _counterTapProvider = counterTapProvider;
     init();
   }
@@ -30,7 +32,7 @@ class HomeProvider extends BaseStateNotifier<HomeState, HomeAction> {
         );
       },
       onCustomError: (error) {
-        sendAction(action: HomeAction.showError(error.message ?? ""));
+        sendAction(action: HomeAction.showError(error.message ?? ''));
       },
     );
   }

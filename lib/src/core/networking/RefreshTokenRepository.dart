@@ -8,7 +8,7 @@ import 'Client.dart';
 import 'HttpError.dart';
 
 
-const _REFRESH_TOKEN_SERVICE = "_REFRESH_TOKEN_SERVICE";
+const _REFRESH_TOKEN_SERVICE = '_REFRESH_TOKEN_SERVICE';
 
 class RefreshTokenRepository {
   late PreferencesManager _preferences;
@@ -16,8 +16,8 @@ class RefreshTokenRepository {
 
   RefreshTokenRepository(
       {required PreferencesManager preferencesManager, required Client client}) {
-    this._preferences = preferencesManager;
-    this._client = client;
+    _preferences = preferencesManager;
+    _client = client;
   }
 
   Future<Either<HttpError, dynamic>> refreshToken() async {
@@ -27,7 +27,7 @@ class RefreshTokenRepository {
       return right(
         result.data?.map((e) => Photo.fromJson(e)).toList() ?? [],
       );
-    } on DioError catch (exception) {
+    } on DioException catch (exception) {
       return left(
         HttpError.dioError(
           exception,

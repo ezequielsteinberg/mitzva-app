@@ -1,7 +1,7 @@
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-const _KEY_USER_TOKEN = "KEY_USER_TOKEN";
+const _KEY_USER_TOKEN = 'KEY_USER_TOKEN';
 
 class PreferencesManager {
   late SharedPreferences _sharedPreferences;
@@ -16,7 +16,7 @@ class PreferencesManager {
 
   String getUserToken() {
     final String? token = _sharedPreferences.getString(_KEY_USER_TOKEN);
-    return token ?? "";
+    return token ?? '';
   }
 }
 
