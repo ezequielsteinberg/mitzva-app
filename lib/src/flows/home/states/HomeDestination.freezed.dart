@@ -12,7 +12,7 @@ part of 'HomeDestination.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#custom-getters-and-methods');
+    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
 
 /// @nodoc
 mixin _$HomeDestination {
@@ -50,7 +50,9 @@ mixin _$HomeDestination {
   }) =>
       throw _privateConstructorUsedError;
 
-  @JsonKey(ignore: true)
+  /// Create a copy of HomeDestination
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
   $HomeDestinationCopyWith<HomeDestination> get copyWith =>
       throw _privateConstructorUsedError;
 }
@@ -74,6 +76,8 @@ class _$HomeDestinationCopyWithImpl<$Res, $Val extends HomeDestination>
   // ignore: unused_field
   final $Res Function($Val) _then;
 
+  /// Create a copy of HomeDestination
+  /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
@@ -89,30 +93,32 @@ class _$HomeDestinationCopyWithImpl<$Res, $Val extends HomeDestination>
 }
 
 /// @nodoc
-abstract class _$$_GotoDetailCopyWith<$Res>
+abstract class _$$GotoDetailImplCopyWith<$Res>
     implements $HomeDestinationCopyWith<$Res> {
-  factory _$$_GotoDetailCopyWith(
-          _$_GotoDetail value, $Res Function(_$_GotoDetail) then) =
-      __$$_GotoDetailCopyWithImpl<$Res>;
+  factory _$$GotoDetailImplCopyWith(
+          _$GotoDetailImpl value, $Res Function(_$GotoDetailImpl) then) =
+      __$$GotoDetailImplCopyWithImpl<$Res>;
   @override
   @useResult
   $Res call({int photoId});
 }
 
 /// @nodoc
-class __$$_GotoDetailCopyWithImpl<$Res>
-    extends _$HomeDestinationCopyWithImpl<$Res, _$_GotoDetail>
-    implements _$$_GotoDetailCopyWith<$Res> {
-  __$$_GotoDetailCopyWithImpl(
-      _$_GotoDetail _value, $Res Function(_$_GotoDetail) _then)
+class __$$GotoDetailImplCopyWithImpl<$Res>
+    extends _$HomeDestinationCopyWithImpl<$Res, _$GotoDetailImpl>
+    implements _$$GotoDetailImplCopyWith<$Res> {
+  __$$GotoDetailImplCopyWithImpl(
+      _$GotoDetailImpl _value, $Res Function(_$GotoDetailImpl) _then)
       : super(_value, _then);
 
+  /// Create a copy of HomeDestination
+  /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
     Object? photoId = null,
   }) {
-    return _then(_$_GotoDetail(
+    return _then(_$GotoDetailImpl(
       photoId: null == photoId
           ? _value.photoId
           : photoId // ignore: cast_nullable_to_non_nullable
@@ -123,8 +129,8 @@ class __$$_GotoDetailCopyWithImpl<$Res>
 
 /// @nodoc
 
-class _$_GotoDetail implements _GotoDetail {
-  const _$_GotoDetail({required this.photoId});
+class _$GotoDetailImpl implements _GotoDetail {
+  const _$GotoDetailImpl({required this.photoId});
 
   @override
   final int photoId;
@@ -135,21 +141,23 @@ class _$_GotoDetail implements _GotoDetail {
   }
 
   @override
-  bool operator ==(dynamic other) {
+  bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is _$_GotoDetail &&
+            other is _$GotoDetailImpl &&
             (identical(other.photoId, photoId) || other.photoId == photoId));
   }
 
   @override
   int get hashCode => Object.hash(runtimeType, photoId);
 
-  @JsonKey(ignore: true)
+  /// Create a copy of HomeDestination
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   @pragma('vm:prefer-inline')
-  _$$_GotoDetailCopyWith<_$_GotoDetail> get copyWith =>
-      __$$_GotoDetailCopyWithImpl<_$_GotoDetail>(this, _$identity);
+  _$$GotoDetailImplCopyWith<_$GotoDetailImpl> get copyWith =>
+      __$$GotoDetailImplCopyWithImpl<_$GotoDetailImpl>(this, _$identity);
 
   @override
   @optionalTypeArgs
@@ -209,12 +217,15 @@ class _$_GotoDetail implements _GotoDetail {
 }
 
 abstract class _GotoDetail implements HomeDestination {
-  const factory _GotoDetail({required final int photoId}) = _$_GotoDetail;
+  const factory _GotoDetail({required final int photoId}) = _$GotoDetailImpl;
 
   @override
   int get photoId;
+
+  /// Create a copy of HomeDestination
+  /// with the given fields replaced by the non-null parameter values.
   @override
-  @JsonKey(ignore: true)
-  _$$_GotoDetailCopyWith<_$_GotoDetail> get copyWith =>
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$GotoDetailImplCopyWith<_$GotoDetailImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }

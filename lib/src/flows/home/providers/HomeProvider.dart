@@ -48,7 +48,9 @@ class HomeProvider extends BaseStateNotifier<HomeState, HomeAction> {
   void onTapPhoto({required Photo photo}) {
     sendAction(
       action: HomeAction.goto(
-        destination: HomeDestination.gotoDetail(photoId: photo.id),
+        destination: HomeDestination.gotoDetail(
+          photoId: photo.id,
+        ),
       ),
     );
   }

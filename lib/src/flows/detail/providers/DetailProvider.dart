@@ -17,7 +17,11 @@ class DetailProvider extends BaseStateNotifier<DetailState, DetailAction> {
           ref: ref,
         );
 
-  void init(int id) async {
+  void init({required int id}) async {
+    _callGetPhotoByIdUseCase(id:id);
+  }
+
+  void _callGetPhotoByIdUseCase({required int id}){
     super.callService<Photo>(
       service: () => getPhotoByIdUseCase(id),
       onSuccess: (photo) {
@@ -68,6 +72,9 @@ class DetailProvider extends BaseStateNotifier<DetailState, DetailAction> {
       },
       unLike: (_) {
         state = state.copyWith(unLike: state.unLike + 1);
+      },
+      test: (_) {
+        state = state.copyWith(unLike: state.unLike + 10);
       },
     );
   }

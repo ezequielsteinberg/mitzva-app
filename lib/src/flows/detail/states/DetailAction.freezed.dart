@@ -12,7 +12,7 @@ part of 'DetailAction.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#custom-getters-and-methods');
+    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
 
 /// @nodoc
 mixin _$DetailAction {
@@ -24,6 +24,7 @@ mixin _$DetailAction {
     required TResult Function(Photo photo) loadPhoto,
     required TResult Function() like,
     required TResult Function() unLike,
+    required TResult Function() test,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -34,6 +35,7 @@ mixin _$DetailAction {
     TResult? Function(Photo photo)? loadPhoto,
     TResult? Function()? like,
     TResult? Function()? unLike,
+    TResult? Function()? test,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -44,6 +46,7 @@ mixin _$DetailAction {
     TResult Function(Photo photo)? loadPhoto,
     TResult Function()? like,
     TResult Function()? unLike,
+    TResult Function()? test,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
@@ -55,6 +58,7 @@ mixin _$DetailAction {
     required TResult Function(_LoadPhoto value) loadPhoto,
     required TResult Function(_Like value) like,
     required TResult Function(_UnLike value) unLike,
+    required TResult Function(_Test value) test,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -65,6 +69,7 @@ mixin _$DetailAction {
     TResult? Function(_LoadPhoto value)? loadPhoto,
     TResult? Function(_Like value)? like,
     TResult? Function(_UnLike value)? unLike,
+    TResult? Function(_Test value)? test,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -75,6 +80,7 @@ mixin _$DetailAction {
     TResult Function(_LoadPhoto value)? loadPhoto,
     TResult Function(_Like value)? like,
     TResult Function(_UnLike value)? unLike,
+    TResult Function(_Test value)? test,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
@@ -96,27 +102,34 @@ class _$DetailActionCopyWithImpl<$Res, $Val extends DetailAction>
   final $Val _value;
   // ignore: unused_field
   final $Res Function($Val) _then;
+
+  /// Create a copy of DetailAction
+  /// with the given fields replaced by the non-null parameter values.
 }
 
 /// @nodoc
-abstract class _$$_LoadingCopyWith<$Res> {
-  factory _$$_LoadingCopyWith(
-          _$_Loading value, $Res Function(_$_Loading) then) =
-      __$$_LoadingCopyWithImpl<$Res>;
+abstract class _$$LoadingImplCopyWith<$Res> {
+  factory _$$LoadingImplCopyWith(
+          _$LoadingImpl value, $Res Function(_$LoadingImpl) then) =
+      __$$LoadingImplCopyWithImpl<$Res>;
 }
 
 /// @nodoc
-class __$$_LoadingCopyWithImpl<$Res>
-    extends _$DetailActionCopyWithImpl<$Res, _$_Loading>
-    implements _$$_LoadingCopyWith<$Res> {
-  __$$_LoadingCopyWithImpl(_$_Loading _value, $Res Function(_$_Loading) _then)
+class __$$LoadingImplCopyWithImpl<$Res>
+    extends _$DetailActionCopyWithImpl<$Res, _$LoadingImpl>
+    implements _$$LoadingImplCopyWith<$Res> {
+  __$$LoadingImplCopyWithImpl(
+      _$LoadingImpl _value, $Res Function(_$LoadingImpl) _then)
       : super(_value, _then);
+
+  /// Create a copy of DetailAction
+  /// with the given fields replaced by the non-null parameter values.
 }
 
 /// @nodoc
 
-class _$_Loading implements _Loading {
-  const _$_Loading();
+class _$LoadingImpl implements _Loading {
+  const _$LoadingImpl();
 
   @override
   String toString() {
@@ -124,9 +137,9 @@ class _$_Loading implements _Loading {
   }
 
   @override
-  bool operator ==(dynamic other) {
+  bool operator ==(Object other) {
     return identical(this, other) ||
-        (other.runtimeType == runtimeType && other is _$_Loading);
+        (other.runtimeType == runtimeType && other is _$LoadingImpl);
   }
 
   @override
@@ -141,6 +154,7 @@ class _$_Loading implements _Loading {
     required TResult Function(Photo photo) loadPhoto,
     required TResult Function() like,
     required TResult Function() unLike,
+    required TResult Function() test,
   }) {
     return showLoading();
   }
@@ -154,6 +168,7 @@ class _$_Loading implements _Loading {
     TResult? Function(Photo photo)? loadPhoto,
     TResult? Function()? like,
     TResult? Function()? unLike,
+    TResult? Function()? test,
   }) {
     return showLoading?.call();
   }
@@ -167,6 +182,7 @@ class _$_Loading implements _Loading {
     TResult Function(Photo photo)? loadPhoto,
     TResult Function()? like,
     TResult Function()? unLike,
+    TResult Function()? test,
     required TResult orElse(),
   }) {
     if (showLoading != null) {
@@ -184,6 +200,7 @@ class _$_Loading implements _Loading {
     required TResult Function(_LoadPhoto value) loadPhoto,
     required TResult Function(_Like value) like,
     required TResult Function(_UnLike value) unLike,
+    required TResult Function(_Test value) test,
   }) {
     return showLoading(this);
   }
@@ -197,6 +214,7 @@ class _$_Loading implements _Loading {
     TResult? Function(_LoadPhoto value)? loadPhoto,
     TResult? Function(_Like value)? like,
     TResult? Function(_UnLike value)? unLike,
+    TResult? Function(_Test value)? test,
   }) {
     return showLoading?.call(this);
   }
@@ -210,6 +228,7 @@ class _$_Loading implements _Loading {
     TResult Function(_LoadPhoto value)? loadPhoto,
     TResult Function(_Like value)? like,
     TResult Function(_UnLike value)? unLike,
+    TResult Function(_Test value)? test,
     required TResult orElse(),
   }) {
     if (showLoading != null) {
@@ -220,29 +239,32 @@ class _$_Loading implements _Loading {
 }
 
 abstract class _Loading implements DetailAction {
-  const factory _Loading() = _$_Loading;
+  const factory _Loading() = _$LoadingImpl;
 }
 
 /// @nodoc
-abstract class _$$_HideErrorCopyWith<$Res> {
-  factory _$$_HideErrorCopyWith(
-          _$_HideError value, $Res Function(_$_HideError) then) =
-      __$$_HideErrorCopyWithImpl<$Res>;
+abstract class _$$HideErrorImplCopyWith<$Res> {
+  factory _$$HideErrorImplCopyWith(
+          _$HideErrorImpl value, $Res Function(_$HideErrorImpl) then) =
+      __$$HideErrorImplCopyWithImpl<$Res>;
 }
 
 /// @nodoc
-class __$$_HideErrorCopyWithImpl<$Res>
-    extends _$DetailActionCopyWithImpl<$Res, _$_HideError>
-    implements _$$_HideErrorCopyWith<$Res> {
-  __$$_HideErrorCopyWithImpl(
-      _$_HideError _value, $Res Function(_$_HideError) _then)
+class __$$HideErrorImplCopyWithImpl<$Res>
+    extends _$DetailActionCopyWithImpl<$Res, _$HideErrorImpl>
+    implements _$$HideErrorImplCopyWith<$Res> {
+  __$$HideErrorImplCopyWithImpl(
+      _$HideErrorImpl _value, $Res Function(_$HideErrorImpl) _then)
       : super(_value, _then);
+
+  /// Create a copy of DetailAction
+  /// with the given fields replaced by the non-null parameter values.
 }
 
 /// @nodoc
 
-class _$_HideError implements _HideError {
-  const _$_HideError();
+class _$HideErrorImpl implements _HideError {
+  const _$HideErrorImpl();
 
   @override
   String toString() {
@@ -250,9 +272,9 @@ class _$_HideError implements _HideError {
   }
 
   @override
-  bool operator ==(dynamic other) {
+  bool operator ==(Object other) {
     return identical(this, other) ||
-        (other.runtimeType == runtimeType && other is _$_HideError);
+        (other.runtimeType == runtimeType && other is _$HideErrorImpl);
   }
 
   @override
@@ -267,6 +289,7 @@ class _$_HideError implements _HideError {
     required TResult Function(Photo photo) loadPhoto,
     required TResult Function() like,
     required TResult Function() unLike,
+    required TResult Function() test,
   }) {
     return hideError();
   }
@@ -280,6 +303,7 @@ class _$_HideError implements _HideError {
     TResult? Function(Photo photo)? loadPhoto,
     TResult? Function()? like,
     TResult? Function()? unLike,
+    TResult? Function()? test,
   }) {
     return hideError?.call();
   }
@@ -293,6 +317,7 @@ class _$_HideError implements _HideError {
     TResult Function(Photo photo)? loadPhoto,
     TResult Function()? like,
     TResult Function()? unLike,
+    TResult Function()? test,
     required TResult orElse(),
   }) {
     if (hideError != null) {
@@ -310,6 +335,7 @@ class _$_HideError implements _HideError {
     required TResult Function(_LoadPhoto value) loadPhoto,
     required TResult Function(_Like value) like,
     required TResult Function(_UnLike value) unLike,
+    required TResult Function(_Test value) test,
   }) {
     return hideError(this);
   }
@@ -323,6 +349,7 @@ class _$_HideError implements _HideError {
     TResult? Function(_LoadPhoto value)? loadPhoto,
     TResult? Function(_Like value)? like,
     TResult? Function(_UnLike value)? unLike,
+    TResult? Function(_Test value)? test,
   }) {
     return hideError?.call(this);
   }
@@ -336,6 +363,7 @@ class _$_HideError implements _HideError {
     TResult Function(_LoadPhoto value)? loadPhoto,
     TResult Function(_Like value)? like,
     TResult Function(_UnLike value)? unLike,
+    TResult Function(_Test value)? test,
     required TResult orElse(),
   }) {
     if (hideError != null) {
@@ -346,32 +374,34 @@ class _$_HideError implements _HideError {
 }
 
 abstract class _HideError implements DetailAction {
-  const factory _HideError() = _$_HideError;
+  const factory _HideError() = _$HideErrorImpl;
 }
 
 /// @nodoc
-abstract class _$$_ShowErrorCopyWith<$Res> {
-  factory _$$_ShowErrorCopyWith(
-          _$_ShowError value, $Res Function(_$_ShowError) then) =
-      __$$_ShowErrorCopyWithImpl<$Res>;
+abstract class _$$ShowErrorImplCopyWith<$Res> {
+  factory _$$ShowErrorImplCopyWith(
+          _$ShowErrorImpl value, $Res Function(_$ShowErrorImpl) then) =
+      __$$ShowErrorImplCopyWithImpl<$Res>;
   @useResult
   $Res call({String error});
 }
 
 /// @nodoc
-class __$$_ShowErrorCopyWithImpl<$Res>
-    extends _$DetailActionCopyWithImpl<$Res, _$_ShowError>
-    implements _$$_ShowErrorCopyWith<$Res> {
-  __$$_ShowErrorCopyWithImpl(
-      _$_ShowError _value, $Res Function(_$_ShowError) _then)
+class __$$ShowErrorImplCopyWithImpl<$Res>
+    extends _$DetailActionCopyWithImpl<$Res, _$ShowErrorImpl>
+    implements _$$ShowErrorImplCopyWith<$Res> {
+  __$$ShowErrorImplCopyWithImpl(
+      _$ShowErrorImpl _value, $Res Function(_$ShowErrorImpl) _then)
       : super(_value, _then);
 
+  /// Create a copy of DetailAction
+  /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
     Object? error = null,
   }) {
-    return _then(_$_ShowError(
+    return _then(_$ShowErrorImpl(
       null == error
           ? _value.error
           : error // ignore: cast_nullable_to_non_nullable
@@ -382,8 +412,8 @@ class __$$_ShowErrorCopyWithImpl<$Res>
 
 /// @nodoc
 
-class _$_ShowError implements _ShowError {
-  const _$_ShowError(this.error);
+class _$ShowErrorImpl implements _ShowError {
+  const _$ShowErrorImpl(this.error);
 
   @override
   final String error;
@@ -394,21 +424,23 @@ class _$_ShowError implements _ShowError {
   }
 
   @override
-  bool operator ==(dynamic other) {
+  bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is _$_ShowError &&
+            other is _$ShowErrorImpl &&
             (identical(other.error, error) || other.error == error));
   }
 
   @override
   int get hashCode => Object.hash(runtimeType, error);
 
-  @JsonKey(ignore: true)
+  /// Create a copy of DetailAction
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   @pragma('vm:prefer-inline')
-  _$$_ShowErrorCopyWith<_$_ShowError> get copyWith =>
-      __$$_ShowErrorCopyWithImpl<_$_ShowError>(this, _$identity);
+  _$$ShowErrorImplCopyWith<_$ShowErrorImpl> get copyWith =>
+      __$$ShowErrorImplCopyWithImpl<_$ShowErrorImpl>(this, _$identity);
 
   @override
   @optionalTypeArgs
@@ -419,6 +451,7 @@ class _$_ShowError implements _ShowError {
     required TResult Function(Photo photo) loadPhoto,
     required TResult Function() like,
     required TResult Function() unLike,
+    required TResult Function() test,
   }) {
     return showError(error);
   }
@@ -432,6 +465,7 @@ class _$_ShowError implements _ShowError {
     TResult? Function(Photo photo)? loadPhoto,
     TResult? Function()? like,
     TResult? Function()? unLike,
+    TResult? Function()? test,
   }) {
     return showError?.call(error);
   }
@@ -445,6 +479,7 @@ class _$_ShowError implements _ShowError {
     TResult Function(Photo photo)? loadPhoto,
     TResult Function()? like,
     TResult Function()? unLike,
+    TResult Function()? test,
     required TResult orElse(),
   }) {
     if (showError != null) {
@@ -462,6 +497,7 @@ class _$_ShowError implements _ShowError {
     required TResult Function(_LoadPhoto value) loadPhoto,
     required TResult Function(_Like value) like,
     required TResult Function(_UnLike value) unLike,
+    required TResult Function(_Test value) test,
   }) {
     return showError(this);
   }
@@ -475,6 +511,7 @@ class _$_ShowError implements _ShowError {
     TResult? Function(_LoadPhoto value)? loadPhoto,
     TResult? Function(_Like value)? like,
     TResult? Function(_UnLike value)? unLike,
+    TResult? Function(_Test value)? test,
   }) {
     return showError?.call(this);
   }
@@ -488,6 +525,7 @@ class _$_ShowError implements _ShowError {
     TResult Function(_LoadPhoto value)? loadPhoto,
     TResult Function(_Like value)? like,
     TResult Function(_UnLike value)? unLike,
+    TResult Function(_Test value)? test,
     required TResult orElse(),
   }) {
     if (showError != null) {
@@ -498,37 +536,42 @@ class _$_ShowError implements _ShowError {
 }
 
 abstract class _ShowError implements DetailAction {
-  const factory _ShowError(final String error) = _$_ShowError;
+  const factory _ShowError(final String error) = _$ShowErrorImpl;
 
   String get error;
-  @JsonKey(ignore: true)
-  _$$_ShowErrorCopyWith<_$_ShowError> get copyWith =>
+
+  /// Create a copy of DetailAction
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$ShowErrorImplCopyWith<_$ShowErrorImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-abstract class _$$_LoadPhotoCopyWith<$Res> {
-  factory _$$_LoadPhotoCopyWith(
-          _$_LoadPhoto value, $Res Function(_$_LoadPhoto) then) =
-      __$$_LoadPhotoCopyWithImpl<$Res>;
+abstract class _$$LoadPhotoImplCopyWith<$Res> {
+  factory _$$LoadPhotoImplCopyWith(
+          _$LoadPhotoImpl value, $Res Function(_$LoadPhotoImpl) then) =
+      __$$LoadPhotoImplCopyWithImpl<$Res>;
   @useResult
   $Res call({Photo photo});
 }
 
 /// @nodoc
-class __$$_LoadPhotoCopyWithImpl<$Res>
-    extends _$DetailActionCopyWithImpl<$Res, _$_LoadPhoto>
-    implements _$$_LoadPhotoCopyWith<$Res> {
-  __$$_LoadPhotoCopyWithImpl(
-      _$_LoadPhoto _value, $Res Function(_$_LoadPhoto) _then)
+class __$$LoadPhotoImplCopyWithImpl<$Res>
+    extends _$DetailActionCopyWithImpl<$Res, _$LoadPhotoImpl>
+    implements _$$LoadPhotoImplCopyWith<$Res> {
+  __$$LoadPhotoImplCopyWithImpl(
+      _$LoadPhotoImpl _value, $Res Function(_$LoadPhotoImpl) _then)
       : super(_value, _then);
 
+  /// Create a copy of DetailAction
+  /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
     Object? photo = null,
   }) {
-    return _then(_$_LoadPhoto(
+    return _then(_$LoadPhotoImpl(
       photo: null == photo
           ? _value.photo
           : photo // ignore: cast_nullable_to_non_nullable
@@ -539,8 +582,8 @@ class __$$_LoadPhotoCopyWithImpl<$Res>
 
 /// @nodoc
 
-class _$_LoadPhoto implements _LoadPhoto {
-  const _$_LoadPhoto({required this.photo});
+class _$LoadPhotoImpl implements _LoadPhoto {
+  const _$LoadPhotoImpl({required this.photo});
 
   @override
   final Photo photo;
@@ -551,21 +594,23 @@ class _$_LoadPhoto implements _LoadPhoto {
   }
 
   @override
-  bool operator ==(dynamic other) {
+  bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is _$_LoadPhoto &&
+            other is _$LoadPhotoImpl &&
             (identical(other.photo, photo) || other.photo == photo));
   }
 
   @override
   int get hashCode => Object.hash(runtimeType, photo);
 
-  @JsonKey(ignore: true)
+  /// Create a copy of DetailAction
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   @pragma('vm:prefer-inline')
-  _$$_LoadPhotoCopyWith<_$_LoadPhoto> get copyWith =>
-      __$$_LoadPhotoCopyWithImpl<_$_LoadPhoto>(this, _$identity);
+  _$$LoadPhotoImplCopyWith<_$LoadPhotoImpl> get copyWith =>
+      __$$LoadPhotoImplCopyWithImpl<_$LoadPhotoImpl>(this, _$identity);
 
   @override
   @optionalTypeArgs
@@ -576,6 +621,7 @@ class _$_LoadPhoto implements _LoadPhoto {
     required TResult Function(Photo photo) loadPhoto,
     required TResult Function() like,
     required TResult Function() unLike,
+    required TResult Function() test,
   }) {
     return loadPhoto(photo);
   }
@@ -589,6 +635,7 @@ class _$_LoadPhoto implements _LoadPhoto {
     TResult? Function(Photo photo)? loadPhoto,
     TResult? Function()? like,
     TResult? Function()? unLike,
+    TResult? Function()? test,
   }) {
     return loadPhoto?.call(photo);
   }
@@ -602,6 +649,7 @@ class _$_LoadPhoto implements _LoadPhoto {
     TResult Function(Photo photo)? loadPhoto,
     TResult Function()? like,
     TResult Function()? unLike,
+    TResult Function()? test,
     required TResult orElse(),
   }) {
     if (loadPhoto != null) {
@@ -619,6 +667,7 @@ class _$_LoadPhoto implements _LoadPhoto {
     required TResult Function(_LoadPhoto value) loadPhoto,
     required TResult Function(_Like value) like,
     required TResult Function(_UnLike value) unLike,
+    required TResult Function(_Test value) test,
   }) {
     return loadPhoto(this);
   }
@@ -632,6 +681,7 @@ class _$_LoadPhoto implements _LoadPhoto {
     TResult? Function(_LoadPhoto value)? loadPhoto,
     TResult? Function(_Like value)? like,
     TResult? Function(_UnLike value)? unLike,
+    TResult? Function(_Test value)? test,
   }) {
     return loadPhoto?.call(this);
   }
@@ -645,6 +695,7 @@ class _$_LoadPhoto implements _LoadPhoto {
     TResult Function(_LoadPhoto value)? loadPhoto,
     TResult Function(_Like value)? like,
     TResult Function(_UnLike value)? unLike,
+    TResult Function(_Test value)? test,
     required TResult orElse(),
   }) {
     if (loadPhoto != null) {
@@ -655,32 +706,39 @@ class _$_LoadPhoto implements _LoadPhoto {
 }
 
 abstract class _LoadPhoto implements DetailAction {
-  const factory _LoadPhoto({required final Photo photo}) = _$_LoadPhoto;
+  const factory _LoadPhoto({required final Photo photo}) = _$LoadPhotoImpl;
 
   Photo get photo;
-  @JsonKey(ignore: true)
-  _$$_LoadPhotoCopyWith<_$_LoadPhoto> get copyWith =>
+
+  /// Create a copy of DetailAction
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$LoadPhotoImplCopyWith<_$LoadPhotoImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-abstract class _$$_LikeCopyWith<$Res> {
-  factory _$$_LikeCopyWith(_$_Like value, $Res Function(_$_Like) then) =
-      __$$_LikeCopyWithImpl<$Res>;
+abstract class _$$LikeImplCopyWith<$Res> {
+  factory _$$LikeImplCopyWith(
+          _$LikeImpl value, $Res Function(_$LikeImpl) then) =
+      __$$LikeImplCopyWithImpl<$Res>;
 }
 
 /// @nodoc
-class __$$_LikeCopyWithImpl<$Res>
-    extends _$DetailActionCopyWithImpl<$Res, _$_Like>
-    implements _$$_LikeCopyWith<$Res> {
-  __$$_LikeCopyWithImpl(_$_Like _value, $Res Function(_$_Like) _then)
+class __$$LikeImplCopyWithImpl<$Res>
+    extends _$DetailActionCopyWithImpl<$Res, _$LikeImpl>
+    implements _$$LikeImplCopyWith<$Res> {
+  __$$LikeImplCopyWithImpl(_$LikeImpl _value, $Res Function(_$LikeImpl) _then)
       : super(_value, _then);
+
+  /// Create a copy of DetailAction
+  /// with the given fields replaced by the non-null parameter values.
 }
 
 /// @nodoc
 
-class _$_Like implements _Like {
-  const _$_Like();
+class _$LikeImpl implements _Like {
+  const _$LikeImpl();
 
   @override
   String toString() {
@@ -688,9 +746,9 @@ class _$_Like implements _Like {
   }
 
   @override
-  bool operator ==(dynamic other) {
+  bool operator ==(Object other) {
     return identical(this, other) ||
-        (other.runtimeType == runtimeType && other is _$_Like);
+        (other.runtimeType == runtimeType && other is _$LikeImpl);
   }
 
   @override
@@ -705,6 +763,7 @@ class _$_Like implements _Like {
     required TResult Function(Photo photo) loadPhoto,
     required TResult Function() like,
     required TResult Function() unLike,
+    required TResult Function() test,
   }) {
     return like();
   }
@@ -718,6 +777,7 @@ class _$_Like implements _Like {
     TResult? Function(Photo photo)? loadPhoto,
     TResult? Function()? like,
     TResult? Function()? unLike,
+    TResult? Function()? test,
   }) {
     return like?.call();
   }
@@ -731,6 +791,7 @@ class _$_Like implements _Like {
     TResult Function(Photo photo)? loadPhoto,
     TResult Function()? like,
     TResult Function()? unLike,
+    TResult Function()? test,
     required TResult orElse(),
   }) {
     if (like != null) {
@@ -748,6 +809,7 @@ class _$_Like implements _Like {
     required TResult Function(_LoadPhoto value) loadPhoto,
     required TResult Function(_Like value) like,
     required TResult Function(_UnLike value) unLike,
+    required TResult Function(_Test value) test,
   }) {
     return like(this);
   }
@@ -761,6 +823,7 @@ class _$_Like implements _Like {
     TResult? Function(_LoadPhoto value)? loadPhoto,
     TResult? Function(_Like value)? like,
     TResult? Function(_UnLike value)? unLike,
+    TResult? Function(_Test value)? test,
   }) {
     return like?.call(this);
   }
@@ -774,6 +837,7 @@ class _$_Like implements _Like {
     TResult Function(_LoadPhoto value)? loadPhoto,
     TResult Function(_Like value)? like,
     TResult Function(_UnLike value)? unLike,
+    TResult Function(_Test value)? test,
     required TResult orElse(),
   }) {
     if (like != null) {
@@ -784,27 +848,32 @@ class _$_Like implements _Like {
 }
 
 abstract class _Like implements DetailAction {
-  const factory _Like() = _$_Like;
+  const factory _Like() = _$LikeImpl;
 }
 
 /// @nodoc
-abstract class _$$_UnLikeCopyWith<$Res> {
-  factory _$$_UnLikeCopyWith(_$_UnLike value, $Res Function(_$_UnLike) then) =
-      __$$_UnLikeCopyWithImpl<$Res>;
+abstract class _$$UnLikeImplCopyWith<$Res> {
+  factory _$$UnLikeImplCopyWith(
+          _$UnLikeImpl value, $Res Function(_$UnLikeImpl) then) =
+      __$$UnLikeImplCopyWithImpl<$Res>;
 }
 
 /// @nodoc
-class __$$_UnLikeCopyWithImpl<$Res>
-    extends _$DetailActionCopyWithImpl<$Res, _$_UnLike>
-    implements _$$_UnLikeCopyWith<$Res> {
-  __$$_UnLikeCopyWithImpl(_$_UnLike _value, $Res Function(_$_UnLike) _then)
+class __$$UnLikeImplCopyWithImpl<$Res>
+    extends _$DetailActionCopyWithImpl<$Res, _$UnLikeImpl>
+    implements _$$UnLikeImplCopyWith<$Res> {
+  __$$UnLikeImplCopyWithImpl(
+      _$UnLikeImpl _value, $Res Function(_$UnLikeImpl) _then)
       : super(_value, _then);
+
+  /// Create a copy of DetailAction
+  /// with the given fields replaced by the non-null parameter values.
 }
 
 /// @nodoc
 
-class _$_UnLike implements _UnLike {
-  const _$_UnLike();
+class _$UnLikeImpl implements _UnLike {
+  const _$UnLikeImpl();
 
   @override
   String toString() {
@@ -812,9 +881,9 @@ class _$_UnLike implements _UnLike {
   }
 
   @override
-  bool operator ==(dynamic other) {
+  bool operator ==(Object other) {
     return identical(this, other) ||
-        (other.runtimeType == runtimeType && other is _$_UnLike);
+        (other.runtimeType == runtimeType && other is _$UnLikeImpl);
   }
 
   @override
@@ -829,6 +898,7 @@ class _$_UnLike implements _UnLike {
     required TResult Function(Photo photo) loadPhoto,
     required TResult Function() like,
     required TResult Function() unLike,
+    required TResult Function() test,
   }) {
     return unLike();
   }
@@ -842,6 +912,7 @@ class _$_UnLike implements _UnLike {
     TResult? Function(Photo photo)? loadPhoto,
     TResult? Function()? like,
     TResult? Function()? unLike,
+    TResult? Function()? test,
   }) {
     return unLike?.call();
   }
@@ -855,6 +926,7 @@ class _$_UnLike implements _UnLike {
     TResult Function(Photo photo)? loadPhoto,
     TResult Function()? like,
     TResult Function()? unLike,
+    TResult Function()? test,
     required TResult orElse(),
   }) {
     if (unLike != null) {
@@ -872,6 +944,7 @@ class _$_UnLike implements _UnLike {
     required TResult Function(_LoadPhoto value) loadPhoto,
     required TResult Function(_Like value) like,
     required TResult Function(_UnLike value) unLike,
+    required TResult Function(_Test value) test,
   }) {
     return unLike(this);
   }
@@ -885,6 +958,7 @@ class _$_UnLike implements _UnLike {
     TResult? Function(_LoadPhoto value)? loadPhoto,
     TResult? Function(_Like value)? like,
     TResult? Function(_UnLike value)? unLike,
+    TResult? Function(_Test value)? test,
   }) {
     return unLike?.call(this);
   }
@@ -898,6 +972,7 @@ class _$_UnLike implements _UnLike {
     TResult Function(_LoadPhoto value)? loadPhoto,
     TResult Function(_Like value)? like,
     TResult Function(_UnLike value)? unLike,
+    TResult Function(_Test value)? test,
     required TResult orElse(),
   }) {
     if (unLike != null) {
@@ -908,5 +983,139 @@ class _$_UnLike implements _UnLike {
 }
 
 abstract class _UnLike implements DetailAction {
-  const factory _UnLike() = _$_UnLike;
+  const factory _UnLike() = _$UnLikeImpl;
+}
+
+/// @nodoc
+abstract class _$$TestImplCopyWith<$Res> {
+  factory _$$TestImplCopyWith(
+          _$TestImpl value, $Res Function(_$TestImpl) then) =
+      __$$TestImplCopyWithImpl<$Res>;
+}
+
+/// @nodoc
+class __$$TestImplCopyWithImpl<$Res>
+    extends _$DetailActionCopyWithImpl<$Res, _$TestImpl>
+    implements _$$TestImplCopyWith<$Res> {
+  __$$TestImplCopyWithImpl(_$TestImpl _value, $Res Function(_$TestImpl) _then)
+      : super(_value, _then);
+
+  /// Create a copy of DetailAction
+  /// with the given fields replaced by the non-null parameter values.
+}
+
+/// @nodoc
+
+class _$TestImpl implements _Test {
+  const _$TestImpl();
+
+  @override
+  String toString() {
+    return 'DetailAction.test()';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType && other is _$TestImpl);
+  }
+
+  @override
+  int get hashCode => runtimeType.hashCode;
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() showLoading,
+    required TResult Function() hideError,
+    required TResult Function(String error) showError,
+    required TResult Function(Photo photo) loadPhoto,
+    required TResult Function() like,
+    required TResult Function() unLike,
+    required TResult Function() test,
+  }) {
+    return test();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? showLoading,
+    TResult? Function()? hideError,
+    TResult? Function(String error)? showError,
+    TResult? Function(Photo photo)? loadPhoto,
+    TResult? Function()? like,
+    TResult? Function()? unLike,
+    TResult? Function()? test,
+  }) {
+    return test?.call();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? showLoading,
+    TResult Function()? hideError,
+    TResult Function(String error)? showError,
+    TResult Function(Photo photo)? loadPhoto,
+    TResult Function()? like,
+    TResult Function()? unLike,
+    TResult Function()? test,
+    required TResult orElse(),
+  }) {
+    if (test != null) {
+      return test();
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(_Loading value) showLoading,
+    required TResult Function(_HideError value) hideError,
+    required TResult Function(_ShowError value) showError,
+    required TResult Function(_LoadPhoto value) loadPhoto,
+    required TResult Function(_Like value) like,
+    required TResult Function(_UnLike value) unLike,
+    required TResult Function(_Test value) test,
+  }) {
+    return test(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_Loading value)? showLoading,
+    TResult? Function(_HideError value)? hideError,
+    TResult? Function(_ShowError value)? showError,
+    TResult? Function(_LoadPhoto value)? loadPhoto,
+    TResult? Function(_Like value)? like,
+    TResult? Function(_UnLike value)? unLike,
+    TResult? Function(_Test value)? test,
+  }) {
+    return test?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(_Loading value)? showLoading,
+    TResult Function(_HideError value)? hideError,
+    TResult Function(_ShowError value)? showError,
+    TResult Function(_LoadPhoto value)? loadPhoto,
+    TResult Function(_Like value)? like,
+    TResult Function(_UnLike value)? unLike,
+    TResult Function(_Test value)? test,
+    required TResult orElse(),
+  }) {
+    if (test != null) {
+      return test(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class _Test implements DetailAction {
+  const factory _Test() = _$TestImpl;
 }

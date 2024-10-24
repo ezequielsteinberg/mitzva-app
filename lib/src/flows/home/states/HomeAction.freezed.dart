@@ -12,7 +12,7 @@ part of 'HomeAction.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#custom-getters-and-methods');
+    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
 
 /// @nodoc
 mixin _$HomeAction {
@@ -96,27 +96,34 @@ class _$HomeActionCopyWithImpl<$Res, $Val extends HomeAction>
   final $Val _value;
   // ignore: unused_field
   final $Res Function($Val) _then;
+
+  /// Create a copy of HomeAction
+  /// with the given fields replaced by the non-null parameter values.
 }
 
 /// @nodoc
-abstract class _$$_LoadingCopyWith<$Res> {
-  factory _$$_LoadingCopyWith(
-          _$_Loading value, $Res Function(_$_Loading) then) =
-      __$$_LoadingCopyWithImpl<$Res>;
+abstract class _$$LoadingImplCopyWith<$Res> {
+  factory _$$LoadingImplCopyWith(
+          _$LoadingImpl value, $Res Function(_$LoadingImpl) then) =
+      __$$LoadingImplCopyWithImpl<$Res>;
 }
 
 /// @nodoc
-class __$$_LoadingCopyWithImpl<$Res>
-    extends _$HomeActionCopyWithImpl<$Res, _$_Loading>
-    implements _$$_LoadingCopyWith<$Res> {
-  __$$_LoadingCopyWithImpl(_$_Loading _value, $Res Function(_$_Loading) _then)
+class __$$LoadingImplCopyWithImpl<$Res>
+    extends _$HomeActionCopyWithImpl<$Res, _$LoadingImpl>
+    implements _$$LoadingImplCopyWith<$Res> {
+  __$$LoadingImplCopyWithImpl(
+      _$LoadingImpl _value, $Res Function(_$LoadingImpl) _then)
       : super(_value, _then);
+
+  /// Create a copy of HomeAction
+  /// with the given fields replaced by the non-null parameter values.
 }
 
 /// @nodoc
 
-class _$_Loading implements _Loading {
-  const _$_Loading();
+class _$LoadingImpl implements _Loading {
+  const _$LoadingImpl();
 
   @override
   String toString() {
@@ -124,9 +131,9 @@ class _$_Loading implements _Loading {
   }
 
   @override
-  bool operator ==(dynamic other) {
+  bool operator ==(Object other) {
     return identical(this, other) ||
-        (other.runtimeType == runtimeType && other is _$_Loading);
+        (other.runtimeType == runtimeType && other is _$LoadingImpl);
   }
 
   @override
@@ -220,29 +227,32 @@ class _$_Loading implements _Loading {
 }
 
 abstract class _Loading implements HomeAction {
-  const factory _Loading() = _$_Loading;
+  const factory _Loading() = _$LoadingImpl;
 }
 
 /// @nodoc
-abstract class _$$_HideErrorCopyWith<$Res> {
-  factory _$$_HideErrorCopyWith(
-          _$_HideError value, $Res Function(_$_HideError) then) =
-      __$$_HideErrorCopyWithImpl<$Res>;
+abstract class _$$HideErrorImplCopyWith<$Res> {
+  factory _$$HideErrorImplCopyWith(
+          _$HideErrorImpl value, $Res Function(_$HideErrorImpl) then) =
+      __$$HideErrorImplCopyWithImpl<$Res>;
 }
 
 /// @nodoc
-class __$$_HideErrorCopyWithImpl<$Res>
-    extends _$HomeActionCopyWithImpl<$Res, _$_HideError>
-    implements _$$_HideErrorCopyWith<$Res> {
-  __$$_HideErrorCopyWithImpl(
-      _$_HideError _value, $Res Function(_$_HideError) _then)
+class __$$HideErrorImplCopyWithImpl<$Res>
+    extends _$HomeActionCopyWithImpl<$Res, _$HideErrorImpl>
+    implements _$$HideErrorImplCopyWith<$Res> {
+  __$$HideErrorImplCopyWithImpl(
+      _$HideErrorImpl _value, $Res Function(_$HideErrorImpl) _then)
       : super(_value, _then);
+
+  /// Create a copy of HomeAction
+  /// with the given fields replaced by the non-null parameter values.
 }
 
 /// @nodoc
 
-class _$_HideError implements _HideError {
-  const _$_HideError();
+class _$HideErrorImpl implements _HideError {
+  const _$HideErrorImpl();
 
   @override
   String toString() {
@@ -250,9 +260,9 @@ class _$_HideError implements _HideError {
   }
 
   @override
-  bool operator ==(dynamic other) {
+  bool operator ==(Object other) {
     return identical(this, other) ||
-        (other.runtimeType == runtimeType && other is _$_HideError);
+        (other.runtimeType == runtimeType && other is _$HideErrorImpl);
   }
 
   @override
@@ -346,32 +356,34 @@ class _$_HideError implements _HideError {
 }
 
 abstract class _HideError implements HomeAction {
-  const factory _HideError() = _$_HideError;
+  const factory _HideError() = _$HideErrorImpl;
 }
 
 /// @nodoc
-abstract class _$$_ShowErrorCopyWith<$Res> {
-  factory _$$_ShowErrorCopyWith(
-          _$_ShowError value, $Res Function(_$_ShowError) then) =
-      __$$_ShowErrorCopyWithImpl<$Res>;
+abstract class _$$ShowErrorImplCopyWith<$Res> {
+  factory _$$ShowErrorImplCopyWith(
+          _$ShowErrorImpl value, $Res Function(_$ShowErrorImpl) then) =
+      __$$ShowErrorImplCopyWithImpl<$Res>;
   @useResult
   $Res call({String error});
 }
 
 /// @nodoc
-class __$$_ShowErrorCopyWithImpl<$Res>
-    extends _$HomeActionCopyWithImpl<$Res, _$_ShowError>
-    implements _$$_ShowErrorCopyWith<$Res> {
-  __$$_ShowErrorCopyWithImpl(
-      _$_ShowError _value, $Res Function(_$_ShowError) _then)
+class __$$ShowErrorImplCopyWithImpl<$Res>
+    extends _$HomeActionCopyWithImpl<$Res, _$ShowErrorImpl>
+    implements _$$ShowErrorImplCopyWith<$Res> {
+  __$$ShowErrorImplCopyWithImpl(
+      _$ShowErrorImpl _value, $Res Function(_$ShowErrorImpl) _then)
       : super(_value, _then);
 
+  /// Create a copy of HomeAction
+  /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
     Object? error = null,
   }) {
-    return _then(_$_ShowError(
+    return _then(_$ShowErrorImpl(
       null == error
           ? _value.error
           : error // ignore: cast_nullable_to_non_nullable
@@ -382,8 +394,8 @@ class __$$_ShowErrorCopyWithImpl<$Res>
 
 /// @nodoc
 
-class _$_ShowError implements _ShowError {
-  const _$_ShowError(this.error);
+class _$ShowErrorImpl implements _ShowError {
+  const _$ShowErrorImpl(this.error);
 
   @override
   final String error;
@@ -394,21 +406,23 @@ class _$_ShowError implements _ShowError {
   }
 
   @override
-  bool operator ==(dynamic other) {
+  bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is _$_ShowError &&
+            other is _$ShowErrorImpl &&
             (identical(other.error, error) || other.error == error));
   }
 
   @override
   int get hashCode => Object.hash(runtimeType, error);
 
-  @JsonKey(ignore: true)
+  /// Create a copy of HomeAction
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   @pragma('vm:prefer-inline')
-  _$$_ShowErrorCopyWith<_$_ShowError> get copyWith =>
-      __$$_ShowErrorCopyWithImpl<_$_ShowError>(this, _$identity);
+  _$$ShowErrorImplCopyWith<_$ShowErrorImpl> get copyWith =>
+      __$$ShowErrorImplCopyWithImpl<_$ShowErrorImpl>(this, _$identity);
 
   @override
   @optionalTypeArgs
@@ -498,34 +512,40 @@ class _$_ShowError implements _ShowError {
 }
 
 abstract class _ShowError implements HomeAction {
-  const factory _ShowError(final String error) = _$_ShowError;
+  const factory _ShowError(final String error) = _$ShowErrorImpl;
 
   String get error;
-  @JsonKey(ignore: true)
-  _$$_ShowErrorCopyWith<_$_ShowError> get copyWith =>
+
+  /// Create a copy of HomeAction
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$ShowErrorImplCopyWith<_$ShowErrorImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-abstract class _$$_ClearDestinationCopyWith<$Res> {
-  factory _$$_ClearDestinationCopyWith(
-          _$_ClearDestination value, $Res Function(_$_ClearDestination) then) =
-      __$$_ClearDestinationCopyWithImpl<$Res>;
+abstract class _$$ClearDestinationImplCopyWith<$Res> {
+  factory _$$ClearDestinationImplCopyWith(_$ClearDestinationImpl value,
+          $Res Function(_$ClearDestinationImpl) then) =
+      __$$ClearDestinationImplCopyWithImpl<$Res>;
 }
 
 /// @nodoc
-class __$$_ClearDestinationCopyWithImpl<$Res>
-    extends _$HomeActionCopyWithImpl<$Res, _$_ClearDestination>
-    implements _$$_ClearDestinationCopyWith<$Res> {
-  __$$_ClearDestinationCopyWithImpl(
-      _$_ClearDestination _value, $Res Function(_$_ClearDestination) _then)
+class __$$ClearDestinationImplCopyWithImpl<$Res>
+    extends _$HomeActionCopyWithImpl<$Res, _$ClearDestinationImpl>
+    implements _$$ClearDestinationImplCopyWith<$Res> {
+  __$$ClearDestinationImplCopyWithImpl(_$ClearDestinationImpl _value,
+      $Res Function(_$ClearDestinationImpl) _then)
       : super(_value, _then);
+
+  /// Create a copy of HomeAction
+  /// with the given fields replaced by the non-null parameter values.
 }
 
 /// @nodoc
 
-class _$_ClearDestination implements _ClearDestination {
-  const _$_ClearDestination();
+class _$ClearDestinationImpl implements _ClearDestination {
+  const _$ClearDestinationImpl();
 
   @override
   String toString() {
@@ -533,9 +553,9 @@ class _$_ClearDestination implements _ClearDestination {
   }
 
   @override
-  bool operator ==(dynamic other) {
+  bool operator ==(Object other) {
     return identical(this, other) ||
-        (other.runtimeType == runtimeType && other is _$_ClearDestination);
+        (other.runtimeType == runtimeType && other is _$ClearDestinationImpl);
   }
 
   @override
@@ -629,13 +649,14 @@ class _$_ClearDestination implements _ClearDestination {
 }
 
 abstract class _ClearDestination implements HomeAction {
-  const factory _ClearDestination() = _$_ClearDestination;
+  const factory _ClearDestination() = _$ClearDestinationImpl;
 }
 
 /// @nodoc
-abstract class _$$_GotoCopyWith<$Res> {
-  factory _$$_GotoCopyWith(_$_Goto value, $Res Function(_$_Goto) then) =
-      __$$_GotoCopyWithImpl<$Res>;
+abstract class _$$GotoImplCopyWith<$Res> {
+  factory _$$GotoImplCopyWith(
+          _$GotoImpl value, $Res Function(_$GotoImpl) then) =
+      __$$GotoImplCopyWithImpl<$Res>;
   @useResult
   $Res call({HomeDestination destination});
 
@@ -643,18 +664,20 @@ abstract class _$$_GotoCopyWith<$Res> {
 }
 
 /// @nodoc
-class __$$_GotoCopyWithImpl<$Res>
-    extends _$HomeActionCopyWithImpl<$Res, _$_Goto>
-    implements _$$_GotoCopyWith<$Res> {
-  __$$_GotoCopyWithImpl(_$_Goto _value, $Res Function(_$_Goto) _then)
+class __$$GotoImplCopyWithImpl<$Res>
+    extends _$HomeActionCopyWithImpl<$Res, _$GotoImpl>
+    implements _$$GotoImplCopyWith<$Res> {
+  __$$GotoImplCopyWithImpl(_$GotoImpl _value, $Res Function(_$GotoImpl) _then)
       : super(_value, _then);
 
+  /// Create a copy of HomeAction
+  /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
     Object? destination = null,
   }) {
-    return _then(_$_Goto(
+    return _then(_$GotoImpl(
       destination: null == destination
           ? _value.destination
           : destination // ignore: cast_nullable_to_non_nullable
@@ -662,6 +685,8 @@ class __$$_GotoCopyWithImpl<$Res>
     ));
   }
 
+  /// Create a copy of HomeAction
+  /// with the given fields replaced by the non-null parameter values.
   @override
   @pragma('vm:prefer-inline')
   $HomeDestinationCopyWith<$Res> get destination {
@@ -673,8 +698,8 @@ class __$$_GotoCopyWithImpl<$Res>
 
 /// @nodoc
 
-class _$_Goto implements _Goto {
-  const _$_Goto({required this.destination});
+class _$GotoImpl implements _Goto {
+  const _$GotoImpl({required this.destination});
 
   @override
   final HomeDestination destination;
@@ -685,10 +710,10 @@ class _$_Goto implements _Goto {
   }
 
   @override
-  bool operator ==(dynamic other) {
+  bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is _$_Goto &&
+            other is _$GotoImpl &&
             (identical(other.destination, destination) ||
                 other.destination == destination));
   }
@@ -696,11 +721,13 @@ class _$_Goto implements _Goto {
   @override
   int get hashCode => Object.hash(runtimeType, destination);
 
-  @JsonKey(ignore: true)
+  /// Create a copy of HomeAction
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   @pragma('vm:prefer-inline')
-  _$$_GotoCopyWith<_$_Goto> get copyWith =>
-      __$$_GotoCopyWithImpl<_$_Goto>(this, _$identity);
+  _$$GotoImplCopyWith<_$GotoImpl> get copyWith =>
+      __$$GotoImplCopyWithImpl<_$GotoImpl>(this, _$identity);
 
   @override
   @optionalTypeArgs
@@ -790,34 +817,42 @@ class _$_Goto implements _Goto {
 }
 
 abstract class _Goto implements HomeAction {
-  const factory _Goto({required final HomeDestination destination}) = _$_Goto;
+  const factory _Goto({required final HomeDestination destination}) =
+      _$GotoImpl;
 
   HomeDestination get destination;
-  @JsonKey(ignore: true)
-  _$$_GotoCopyWith<_$_Goto> get copyWith => throw _privateConstructorUsedError;
+
+  /// Create a copy of HomeAction
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$GotoImplCopyWith<_$GotoImpl> get copyWith =>
+      throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-abstract class _$$_LoadCopyWith<$Res> {
-  factory _$$_LoadCopyWith(_$_Load value, $Res Function(_$_Load) then) =
-      __$$_LoadCopyWithImpl<$Res>;
+abstract class _$$LoadImplCopyWith<$Res> {
+  factory _$$LoadImplCopyWith(
+          _$LoadImpl value, $Res Function(_$LoadImpl) then) =
+      __$$LoadImplCopyWithImpl<$Res>;
   @useResult
   $Res call({List<Photo> photos});
 }
 
 /// @nodoc
-class __$$_LoadCopyWithImpl<$Res>
-    extends _$HomeActionCopyWithImpl<$Res, _$_Load>
-    implements _$$_LoadCopyWith<$Res> {
-  __$$_LoadCopyWithImpl(_$_Load _value, $Res Function(_$_Load) _then)
+class __$$LoadImplCopyWithImpl<$Res>
+    extends _$HomeActionCopyWithImpl<$Res, _$LoadImpl>
+    implements _$$LoadImplCopyWith<$Res> {
+  __$$LoadImplCopyWithImpl(_$LoadImpl _value, $Res Function(_$LoadImpl) _then)
       : super(_value, _then);
 
+  /// Create a copy of HomeAction
+  /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
     Object? photos = null,
   }) {
-    return _then(_$_Load(
+    return _then(_$LoadImpl(
       photos: null == photos
           ? _value._photos
           : photos // ignore: cast_nullable_to_non_nullable
@@ -828,8 +863,8 @@ class __$$_LoadCopyWithImpl<$Res>
 
 /// @nodoc
 
-class _$_Load implements _Load {
-  const _$_Load({final List<Photo> photos = const []}) : _photos = photos;
+class _$LoadImpl implements _Load {
+  const _$LoadImpl({final List<Photo> photos = const []}) : _photos = photos;
 
   final List<Photo> _photos;
   @override
@@ -846,10 +881,10 @@ class _$_Load implements _Load {
   }
 
   @override
-  bool operator ==(dynamic other) {
+  bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is _$_Load &&
+            other is _$LoadImpl &&
             const DeepCollectionEquality().equals(other._photos, _photos));
   }
 
@@ -857,11 +892,13 @@ class _$_Load implements _Load {
   int get hashCode =>
       Object.hash(runtimeType, const DeepCollectionEquality().hash(_photos));
 
-  @JsonKey(ignore: true)
+  /// Create a copy of HomeAction
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   @pragma('vm:prefer-inline')
-  _$$_LoadCopyWith<_$_Load> get copyWith =>
-      __$$_LoadCopyWithImpl<_$_Load>(this, _$identity);
+  _$$LoadImplCopyWith<_$LoadImpl> get copyWith =>
+      __$$LoadImplCopyWithImpl<_$LoadImpl>(this, _$identity);
 
   @override
   @optionalTypeArgs
@@ -951,9 +988,13 @@ class _$_Load implements _Load {
 }
 
 abstract class _Load implements HomeAction {
-  const factory _Load({final List<Photo> photos}) = _$_Load;
+  const factory _Load({final List<Photo> photos}) = _$LoadImpl;
 
   List<Photo> get photos;
-  @JsonKey(ignore: true)
-  _$$_LoadCopyWith<_$_Load> get copyWith => throw _privateConstructorUsedError;
+
+  /// Create a copy of HomeAction
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$LoadImplCopyWith<_$LoadImpl> get copyWith =>
+      throw _privateConstructorUsedError;
 }

@@ -16,4 +16,6 @@ abstract class DetailAction with _$DetailAction {
  const factory DetailAction.like() = _Like;
 
  const factory DetailAction.unLike() = _UnLike;
+
+ const factory DetailAction.test() = _Test;
 }

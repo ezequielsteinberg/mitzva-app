@@ -7,8 +7,8 @@ part of 'Photo.dart';
 // **************************************************************************
 
 Photo _$PhotoFromJson(Map<String, dynamic> json) => Photo(
-      albumId: json['albumId'] as int,
-      id: json['id'] as int,
+      albumId: (json['albumId'] as num).toInt(),
+      id: (json['id'] as num).toInt(),
       title: json['title'] as String,
       url: json['url'] as String,
       thumbnailUrl: json['thumbnailUrl'] as String,
