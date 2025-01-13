@@ -32,7 +32,7 @@ abstract class BaseStateNotifier<S, A> extends StateNotifier<S> {
   void sendAction({required A action});
 
   void showError(String error) =>
-      ref.read(alertErrorProvider.notifier).showError("$error");
+      ref.read(alertErrorProvider.notifier).showError(error);
 }
 
 class AlertErrorProvider extends StateNotifier<String?> {

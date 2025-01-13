@@ -26,8 +26,8 @@ class ContentStateWidget extends HookConsumerWidget {
     this.customLoading,
     this.appBar,
     this.showAppBarWithLoadingState = false,
-    Key? key,
-  }) : super(key: key);
+    super.key,
+  });
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

@@ -4,7 +4,7 @@ extension DynamicExtension<T> on T? {
     Function? isNull,
   }) {
     if (this != null) {
-      notNull.call(this!);
+      notNull.call(this as T);
     } else {
       isNull?.call();
     }

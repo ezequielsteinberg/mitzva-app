@@ -1,4 +1,3 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:template/src/core/ui_system/AppTextStyles.dart';
@@ -58,27 +57,24 @@ class _AlertContent extends StatelessWidget {
   late String message;
 
   _AlertContent({
-    Key? key,
     required this.alertType,
     required this.message,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      child: Row(
-        mainAxisSize: MainAxisSize.max,
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          _getIcon(alertType: alertType),
-          Expanded(
-            child: PrimaryTitle(
-              message,
-              color: AppColors.white,
-            ),
-          )
-        ],
-      ),
+    return Row(
+      mainAxisSize: MainAxisSize.max,
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        _getIcon(alertType: alertType),
+        Expanded(
+          child: PrimaryTitle(
+            message,
+            color: AppColors.white,
+          ),
+        )
+      ],
     );
   }
 }

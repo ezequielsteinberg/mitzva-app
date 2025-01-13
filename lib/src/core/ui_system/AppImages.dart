@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
-Image notPhoto = Image.asset("assets/images/not_image.png");
+Image notPhoto = Image.asset('assets/images/not_image.png');
 
 AssetImage imagePlaceholder = const AssetImage('assets/images/homer_loading.gif');
 

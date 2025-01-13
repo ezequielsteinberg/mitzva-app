@@ -12,10 +12,10 @@ class HeaderInterceptor extends InterceptorsWrapper {
     _preferences = preferencesManager;
   }
 
-  static const String _AUTH_HEADER = "Authorization";
-  static const String _CONTENT_TYPE = "ContentType";
-  static const String _PLATFORM = "platform";
-  static const String _BEARER = "Bearer ";
+  static const String _AUTH_HEADER = 'Authorization';
+  static const String _CONTENT_TYPE = 'ContentType';
+  static const String _PLATFORM = 'platform';
+  static const String _BEARER = 'Bearer ';
 
   @override
   void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
@@ -26,8 +26,8 @@ class HeaderInterceptor extends InterceptorsWrapper {
   static Map<String, dynamic> getHeaders(String userToken) {
     return {
       _AUTH_HEADER: _BEARER + userToken,
-      _CONTENT_TYPE: "application/json",
-      _PLATFORM: Platform.isIOS ? "iOS" : "android"
+      _CONTENT_TYPE: 'application/json',
+      _PLATFORM: Platform.isIOS ? 'iOS' : 'android',
     };
   }
 }

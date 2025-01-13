@@ -14,7 +14,7 @@ abstract class PhotoService {
   Future<List<Photo>> getPhotos();
 
   @GET('/photos/{id}')
-  Future<Photo> getById(@Path("id") int id);
+  Future<Photo> getById(@Path('id') int id);
 }
 
 final photoService = Provider<PhotoService>(

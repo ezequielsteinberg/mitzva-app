@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
@@ -6,6 +5,10 @@ import 'BaseStateNotifier.dart';
 
 abstract class BaseHookConsumer extends HookConsumerWidget {
   late WidgetRef ref;
+
+  BaseHookConsumer({
+    super.key,
+  });
 
   Widget buildView(BuildContext context, WidgetRef ref);
 

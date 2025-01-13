@@ -59,7 +59,7 @@ class PhotoCardWidget extends StatelessWidget {
       child: FadeInImage(
         height: 200,
         width: double.infinity,
-        image: NetworkImage(_photo.url ?? "", scale: 1),
+        image: NetworkImage(_photo.url, scale: 1),
         placeholder: imagePlaceholder,
         imageErrorBuilder: (context, error, _) => Container(
           child: notPhoto,

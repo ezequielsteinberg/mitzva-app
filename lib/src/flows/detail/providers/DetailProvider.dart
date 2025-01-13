@@ -11,10 +11,9 @@ class DetailProvider extends BaseStateNotifier<DetailState, DetailAction> {
 
   DetailProvider({
     required this.getPhotoByIdUseCase,
-    required Ref ref,
+    required super.ref,
   }) : super(
           state: const DetailState(),
-          ref: ref,
         );
 
   void init({required int id}) async {
@@ -31,7 +30,7 @@ class DetailProvider extends BaseStateNotifier<DetailState, DetailAction> {
       },
       onCustomError: (error) {
         sendAction(
-          action: DetailAction.showError(error.message ?? ""),
+          action: DetailAction.showError(error.message ?? ''),
         );
       },
     );

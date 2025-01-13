@@ -16,18 +16,18 @@ extension PagesExt on Pages {
   String getPath() {
     switch (this) {
       case Pages.HOME:
-        return "/Home";
+        return '/Home';
       default:
-        return "Detail/:id";
+        return 'Detail/:id';
     }
   }
 
   String getKey() {
     switch (this) {
       case Pages.HOME:
-        return "Home";
+        return 'Home';
       default:
-        return "Detail";
+        return 'Detail';
     }
   }
 }

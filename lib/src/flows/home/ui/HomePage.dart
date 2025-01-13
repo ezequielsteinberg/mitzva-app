@@ -19,6 +19,10 @@ import '../../../widgets/others/countertap/CounterTapWidget.dart';
 import '../providers/HomeProvider.dart';
 
 class HomePage extends BaseHookConsumer {
+  HomePage({
+    super.key,
+  });
+
   @override
   Widget buildView(BuildContext context, WidgetRef ref) {
     final state = ref.watch(homeProvider);
@@ -46,7 +50,9 @@ class HomePage extends BaseHookConsumer {
     return SafeArea(
       child: ContentStateWidget(
         appBar: AppBar(
-          title: AppBarText("home_title".tr()),
+          title: AppBarText(
+            'home_title'.tr(),
+          ),
           backgroundColor: AppColors.background,
           elevation: AppDimens.elevationMin,
         ),
@@ -68,7 +74,7 @@ class HomePage extends BaseHookConsumer {
         context.goNamed(
           Pages.DETAIL.getKey(),
           pathParameters: {
-            "id": params.photoId.toString(),
+            'id': params.photoId.toString(),
           },
         );
       },
@@ -98,7 +104,7 @@ class _ListPhoto extends HookConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     return Column(
       children: [
-        CounterTapWidget(),
+        const CounterTapWidget(),
         Expanded(
           child: ListView.builder(
             padding: const EdgeInsets.all(AppDimens.smallMargin),

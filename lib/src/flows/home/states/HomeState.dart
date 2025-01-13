@@ -6,7 +6,7 @@ import 'package:template/src/core/base_widgets/ContentStateWidget.dart';
 import '../../../models/Photo.dart';
 import 'HomeDestination.dart';
 
-part "HomeState.freezed.dart";
+part 'HomeState.freezed.dart';
 
 @freezed
 class HomeState with _$HomeState {
