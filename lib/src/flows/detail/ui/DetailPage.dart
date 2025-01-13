@@ -27,9 +27,10 @@ class DetailPage extends StatefulHookConsumerWidget {
 }
 
 class _DetailPageState extends BaseConsumerState<DetailPage> {
+
   @override
   void initState() {
-    ref.read(detailProvider.notifier).init(widget.id);
+    ref.read(detailProvider.notifier).init(id:widget.id);
     super.initState();
   }
 

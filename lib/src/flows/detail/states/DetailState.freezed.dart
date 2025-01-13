@@ -12,7 +12,7 @@ part of 'DetailState.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#custom-getters-and-methods');
+    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
 
 /// @nodoc
 mixin _$DetailState {
@@ -22,7 +22,9 @@ mixin _$DetailState {
   int get unLike => throw _privateConstructorUsedError;
   String? get showError => throw _privateConstructorUsedError;
 
-  @JsonKey(ignore: true)
+  /// Create a copy of DetailState
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
   $DetailStateCopyWith<DetailState> get copyWith =>
       throw _privateConstructorUsedError;
 }
@@ -51,6 +53,8 @@ class _$DetailStateCopyWithImpl<$Res, $Val extends DetailState>
   // ignore: unused_field
   final $Res Function($Val) _then;
 
+  /// Create a copy of DetailState
+  /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
@@ -86,11 +90,11 @@ class _$DetailStateCopyWithImpl<$Res, $Val extends DetailState>
 }
 
 /// @nodoc
-abstract class _$$_DetailStateCopyWith<$Res>
+abstract class _$$DetailStateImplCopyWith<$Res>
     implements $DetailStateCopyWith<$Res> {
-  factory _$$_DetailStateCopyWith(
-          _$_DetailState value, $Res Function(_$_DetailState) then) =
-      __$$_DetailStateCopyWithImpl<$Res>;
+  factory _$$DetailStateImplCopyWith(
+          _$DetailStateImpl value, $Res Function(_$DetailStateImpl) then) =
+      __$$DetailStateImplCopyWithImpl<$Res>;
   @override
   @useResult
   $Res call(
@@ -102,13 +106,15 @@ abstract class _$$_DetailStateCopyWith<$Res>
 }
 
 /// @nodoc
-class __$$_DetailStateCopyWithImpl<$Res>
-    extends _$DetailStateCopyWithImpl<$Res, _$_DetailState>
-    implements _$$_DetailStateCopyWith<$Res> {
-  __$$_DetailStateCopyWithImpl(
-      _$_DetailState _value, $Res Function(_$_DetailState) _then)
+class __$$DetailStateImplCopyWithImpl<$Res>
+    extends _$DetailStateCopyWithImpl<$Res, _$DetailStateImpl>
+    implements _$$DetailStateImplCopyWith<$Res> {
+  __$$DetailStateImplCopyWithImpl(
+      _$DetailStateImpl _value, $Res Function(_$DetailStateImpl) _then)
       : super(_value, _then);
 
+  /// Create a copy of DetailState
+  /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
@@ -118,7 +124,7 @@ class __$$_DetailStateCopyWithImpl<$Res>
     Object? unLike = null,
     Object? showError = freezed,
   }) {
-    return _then(_$_DetailState(
+    return _then(_$DetailStateImpl(
       contentState: null == contentState
           ? _value.contentState
           : contentState // ignore: cast_nullable_to_non_nullable
@@ -145,8 +151,8 @@ class __$$_DetailStateCopyWithImpl<$Res>
 
 /// @nodoc
 
-class _$_DetailState implements _DetailState {
-  const _$_DetailState(
+class _$DetailStateImpl implements _DetailState {
+  const _$DetailStateImpl(
       {this.contentState = ContentState.LOADING,
       this.photo = null,
       this.like = 0,
@@ -174,10 +180,10 @@ class _$_DetailState implements _DetailState {
   }
 
   @override
-  bool operator ==(dynamic other) {
+  bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is _$_DetailState &&
+            other is _$DetailStateImpl &&
             (identical(other.contentState, contentState) ||
                 other.contentState == contentState) &&
             (identical(other.photo, photo) || other.photo == photo) &&
@@ -191,11 +197,13 @@ class _$_DetailState implements _DetailState {
   int get hashCode =>
       Object.hash(runtimeType, contentState, photo, like, unLike, showError);
 
-  @JsonKey(ignore: true)
+  /// Create a copy of DetailState
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   @pragma('vm:prefer-inline')
-  _$$_DetailStateCopyWith<_$_DetailState> get copyWith =>
-      __$$_DetailStateCopyWithImpl<_$_DetailState>(this, _$identity);
+  _$$DetailStateImplCopyWith<_$DetailStateImpl> get copyWith =>
+      __$$DetailStateImplCopyWithImpl<_$DetailStateImpl>(this, _$identity);
 }
 
 abstract class _DetailState implements DetailState {
@@ -204,7 +212,7 @@ abstract class _DetailState implements DetailState {
       final Photo? photo,
       final int like,
       final int unLike,
-      final String? showError}) = _$_DetailState;
+      final String? showError}) = _$DetailStateImpl;
 
   @override
   ContentState get contentState;
@@ -216,8 +224,11 @@ abstract class _DetailState implements DetailState {
   int get unLike;
   @override
   String? get showError;
+
+  /// Create a copy of DetailState
+  /// with the given fields replaced by the non-null parameter values.
   @override
-  @JsonKey(ignore: true)
-  _$$_DetailStateCopyWith<_$_DetailState> get copyWith =>
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$DetailStateImplCopyWith<_$DetailStateImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }

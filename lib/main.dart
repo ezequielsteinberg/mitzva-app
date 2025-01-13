@@ -17,7 +17,6 @@ void main() async {
   await dotenv.load(fileName: kReleaseMode ? _DOTENV_RELEASE : _DOTENV_DEBUG);
   await EasyLocalization.ensureInitialized();
   final sharedPreferences = await SharedPreferences.getInstance();
-
   runApp(
     _setupRiverpod(
       easyLocalization: _setupEasyLocalization(
