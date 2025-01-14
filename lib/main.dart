@@ -8,13 +8,15 @@ import 'package:template/src/core/managers/PreferencesManager.dart';
 import 'package:template/src/core/navigation/NavigationManager.dart';
 import 'package:flutter/foundation.dart' show kReleaseMode;
 
-const _DOTENV_DEBUG = 'assets/env/.env.debug';
-const _DOTENV_RELEASE = 'assets/env/.env.release';
+const _DOTENV_BASE_FOLDER = 'assets/env/';
 const _TRANSLATIONS_PATH = 'assets/translations';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await dotenv.load(fileName: kReleaseMode ? _DOTENV_RELEASE : _DOTENV_DEBUG);
+  String flavor = String.fromEnvironment('FLAVOR', defaultValue: 'development');
+  final fileName = '$_DOTENV_BASE_FOLDER.env.$flavor';
+  await dotenv.load(fileName: fileName);
+
   await EasyLocalization.ensureInitialized();
   final sharedPreferences = await SharedPreferences.getInstance();
   runApp(
