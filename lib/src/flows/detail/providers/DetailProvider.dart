@@ -1,9 +1,9 @@
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:template/domain/entities/photo.dart';
+import 'package:template/domain/use_cases/get_photo_by_id_use_case.dart';
 import 'package:template/src/core/base_widgets/ContentStateWidget.dart';
 import 'package:template/src/flows/detail/states/DetailAction.dart';
-import 'package:template/src/use_cases/GetPhotoByIdUseCase.dart';
 import '../../../core/base/BaseStateNotifier.dart';
-import '../../../models/Photo.dart';
 import '../states/DetailState.dart';
 
 class DetailProvider extends BaseStateNotifier<DetailState, DetailAction> {
@@ -22,7 +22,7 @@ class DetailProvider extends BaseStateNotifier<DetailState, DetailAction> {
 
   void _callGetPhotoByIdUseCase({required int id}){
     super.callService<Photo>(
-      service: () => getPhotoByIdUseCase(id),
+      service: () => getPhotoByIdUseCase(params:id),
       onSuccess: (photo) {
         sendAction(
           action: DetailAction.loadPhoto(photo: photo),

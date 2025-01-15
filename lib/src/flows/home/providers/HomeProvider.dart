@@ -1,16 +1,16 @@
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:template/domain/entities/photo.dart';
+import 'package:template/domain/use_cases/get_photos_use_case.dart';
 import 'package:template/src/flows/home/states/HomeDestination.dart';
 import '../../../core/base/BaseStateNotifier.dart';
 import '../../../core/base_widgets/ContentStateWidget.dart';
-import '../../../models/Photo.dart';
-import '../../../use_cases/GetPhotoUseCase.dart';
 import '../../../widgets/others/countertap/CounterTapProvider.dart';
 import '../states/HomeAction.dart';
 import '../states/HomeState.dart';
 
 class HomeProvider extends BaseStateNotifier<HomeState, HomeAction> {
   late CounterTapProvider _counterTapProvider;
-  late GetPhotoUseCase getPhotoUseCase;
+  late GetPhotosUseCase getPhotoUseCase;
 
   HomeProvider({
     required this.getPhotoUseCase,
@@ -89,7 +89,7 @@ final homeProvider = StateNotifierProvider<HomeProvider, HomeState>(
   (ref) {
     return HomeProvider(
       counterTapProvider: ref.watch(counterTapProvider.notifier),
-      getPhotoUseCase: ref.watch(getPhotoUseCase),
+      getPhotoUseCase: ref.watch(getPhotosUseCase),
       ref: ref,
     );
   },

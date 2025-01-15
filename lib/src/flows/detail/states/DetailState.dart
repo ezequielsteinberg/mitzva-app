@@ -1,8 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-
+import 'package:template/domain/entities/photo.dart';
 import '../../../core/base_widgets/ContentStateWidget.dart';
-import '../../../models/Photo.dart';
-
 part 'DetailState.freezed.dart';
 
 @freezed

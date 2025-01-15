@@ -1,5 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:template/src/models/Photo.dart';
+import 'package:template/domain/entities/photo.dart';
 
 part 'DetailAction.freezed.dart';
 

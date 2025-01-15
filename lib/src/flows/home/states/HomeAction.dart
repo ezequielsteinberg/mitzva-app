@@ -1,8 +1,7 @@
 
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:template/domain/entities/photo.dart';
 import 'package:template/src/flows/home/states/HomeDestination.dart';
-
-import '../../../models/Photo.dart';
 
 part 'HomeAction.freezed.dart';
 

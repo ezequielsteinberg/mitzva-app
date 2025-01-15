@@ -1,8 +1,8 @@
 import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:template/domain/entities/photo.dart';
 
-import '../../models/Photo.dart';
 import '../managers/PreferencesManager.dart';
 import 'Client.dart';
 import 'HttpError.dart';
@@ -25,7 +25,7 @@ class RefreshTokenRepository {
       final result = await _client.dio.post<List<dynamic>>(
           _REFRESH_TOKEN_SERVICE);
       return right(
-        result.data?.map((e) => Photo.fromJson(e)).toList() ?? [],
+        1
       );
     } on DioException catch (exception) {
       return left(

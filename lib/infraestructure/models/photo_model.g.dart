@@ -1,12 +1,12 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'Photo.dart';
+part of 'photo_model.dart';
 
 // **************************************************************************
 // JsonSerializableGenerator
 // **************************************************************************
 
-Photo _$PhotoFromJson(Map<String, dynamic> json) => Photo(
+PhotoModel _$PhotoModelFromJson(Map<String, dynamic> json) => PhotoModel(
       albumId: (json['albumId'] as num).toInt(),
       id: (json['id'] as num).toInt(),
       title: json['title'] as String,
@@ -14,7 +14,8 @@ Photo _$PhotoFromJson(Map<String, dynamic> json) => Photo(
       thumbnailUrl: json['thumbnailUrl'] as String,
     );
 
-Map<String, dynamic> _$PhotoToJson(Photo instance) => <String, dynamic>{
+Map<String, dynamic> _$PhotoModelToJson(PhotoModel instance) =>
+    <String, dynamic>{
       'albumId': instance.albumId,
       'id': instance.id,
       'title': instance.title,

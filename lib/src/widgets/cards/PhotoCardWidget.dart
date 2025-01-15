@@ -1,12 +1,12 @@
 import 'package:animate_do/animate_do.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:template/domain/entities/photo.dart';
 
 import '../../core/ui_system/AppColors.dart';
 import '../../core/ui_system/AppDimens.dart';
 import '../../core/ui_system/AppImages.dart';
 import '../../core/ui_system/AppTextStyles.dart';
-import '../../models/Photo.dart';
 
 class PhotoCardWidget extends StatelessWidget {
   late Photo _photo;
