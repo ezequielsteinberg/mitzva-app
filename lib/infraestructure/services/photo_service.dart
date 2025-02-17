@@ -3,8 +3,9 @@
 import 'package:dio/dio.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:retrofit/retrofit.dart';
+import 'package:template/config/networking/http_client.dart';
 import 'package:template/infraestructure/models/photo_model.dart';
-import 'package:template/src/core/networking/Client.dart';
+
 
 part 'photo_service.g.dart';
 

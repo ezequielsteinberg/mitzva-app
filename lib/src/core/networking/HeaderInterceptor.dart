@@ -2,8 +2,9 @@ import 'dart:io';
 
 import 'package:dio/dio.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:template/domain/managers/preferences_manager.dart';
+import 'package:template/infraestructure/managers/preferences_manager_impl.dart';
 
-import '../managers/PreferencesManager.dart';
 
 class HeaderInterceptor extends InterceptorsWrapper {
   late PreferencesManager _preferences;
@@ -19,7 +20,7 @@ class HeaderInterceptor extends InterceptorsWrapper {
 
   @override
   void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
-    options.headers = getHeaders(_preferences.getUserToken());
+    options.headers = getHeaders(_preferences.getToken());
     handler.next(options);
   }
 
