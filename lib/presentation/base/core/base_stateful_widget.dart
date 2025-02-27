@@ -8,6 +8,11 @@ abstract class BaseStatefulWidget<T extends ConsumerStatefulWidget>
 
   @override
   Widget build(BuildContext context) {
+    subscribeAlert(ref: ref);
+    subscribeNavigation(
+      ref: ref,
+      context: context,
+    );
     return buildView(context);
   }
 }

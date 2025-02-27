@@ -39,7 +39,6 @@ class ContentStateNotifier extends StateNotifier<ContentState> {
 final contentStateNotifierProvider =
     StateNotifierProvider<ContentStateNotifier, ContentState>(
   (ref) {
-    final notifier = ContentStateNotifier();
-    return notifier;
+    return ContentStateNotifier();
   },
 );
