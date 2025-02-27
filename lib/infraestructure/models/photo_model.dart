@@ -33,7 +33,8 @@ class PhotoModel {
         albumId: albumId,
         id: id,
         title: title,
-        url: "https://beecrowd.com/wp-content/uploads/2024/04/2022-06-23-Flutter.jpg",
+        url:
+            "https://beecrowd.com/wp-content/uploads/2024/04/2022-06-23-Flutter.jpg",
         thumbnailUrl: thumbnailUrl,
       );
 }

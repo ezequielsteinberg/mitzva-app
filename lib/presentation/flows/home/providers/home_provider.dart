@@ -22,15 +22,14 @@ class HomeProvider extends BaseStateNotifier<HomeState, HomeAction> {
     super.callService<List<Photo>>(
       service: () => getPhotosUseCase(),
       onSuccess: (photos) {
-        print(photos[0].url);
         reducer(
           action: LoadAction(photos: photos),
         );
         showContent();
       },
       onCustomError: (error) {
-        //sendAction(action: HomeAction.showError(error.message ?? ''));
-      },
+
+        },
     );
   }
 
@@ -46,17 +45,16 @@ class HomeProvider extends BaseStateNotifier<HomeState, HomeAction> {
   void reducer({required HomeAction action}) {
     switch (action) {
       case LoadAction():
-        state = state.copyWith(photos: action.photos);
+        state = state.copyWith(
+          photos: action.photos,
+        );
     }
   }
 }
 
 final homeProvider = StateNotifierProvider.autoDispose<HomeProvider, HomeState>(
-  (ref) {
-    final notifier = HomeProvider(
-      ref: ref,
-      getPhotosUseCase: ref.watch(getPhotosUseCase),
-    );
-    return notifier;
-  },
+  (ref) => HomeProvider(
+    ref: ref,
+    getPhotosUseCase: ref.watch(getPhotosUseCase),
+  ),
 );

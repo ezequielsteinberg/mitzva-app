@@ -80,10 +80,9 @@ class _DetailContent extends BaseHookWidget {
     return Column(
       mainAxisSize: MainAxisSize.max,
       children: [
-        if (photo != null)
-          PhotoCardWidget(
-            photo: photo,
-          ),
+        PhotoCardWidget(
+          photo: photo,
+        ),
       ],
     );
   }

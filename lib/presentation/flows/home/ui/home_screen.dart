@@ -19,6 +19,7 @@ class HomeScreen extends StatefulHookConsumerWidget {
 }
 
 class _HomeScreenState extends BaseStatefulWidget<HomeScreen> {
+
   @override
   void initState() {
     runAfterPostFrameCallback(

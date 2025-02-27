@@ -11,7 +11,7 @@ mixin class BaseScreen {
       alertProvider,
       (previous, next) {
         if (next != null) {
-
+          //todo mostrar alertas
         }
       },
     );
@@ -33,7 +33,7 @@ mixin class BaseScreen {
 
   void runAfterPostFrameCallback(Function function) {
     WidgetsFlutterBinding.ensureInitialized().addPostFrameCallback(
-          (_) {
+      (_) {
         function.call();
       },
     );
