@@ -3,9 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:template/config/navigation/app_router.dart';
+import 'package:template/infraestructure/managers/preferences_manager_impl.dart';
 import 'package:template/src/core/Logger.dart';
-import 'package:template/src/core/managers/PreferencesManager.dart';
-import 'package:template/src/core/navigation/NavigationManager.dart';
 import 'package:flutter/foundation.dart' show kReleaseMode;
 
 const _DOTENV_BASE_FOLDER = 'assets/env/';
@@ -62,7 +62,7 @@ class MyApp extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return MaterialApp.router(
-      routerConfig: ref.watch(myRouterProvider).router,
+      routerConfig: ref.watch(appRouterProvider).router,
       debugShowCheckedModeBanner: !kReleaseMode,
       localizationsDelegates: context.localizationDelegates,
       supportedLocales: context.supportedLocales,

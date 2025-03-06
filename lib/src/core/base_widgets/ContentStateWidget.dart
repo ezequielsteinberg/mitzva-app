@@ -2,7 +2,7 @@ import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-import 'Loading.dart';
+import '../../../presentation/base/loading/Loading.dart';
 import '../ui_system/AppColors.dart';
 
 enum ContentState {

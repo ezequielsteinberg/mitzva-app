@@ -2,7 +2,7 @@
 import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:template/src/core/networking/Client.dart';
+import 'package:template/config/networking/http_client.dart';
 
 import 'HeaderInterceptor.dart';
 import 'HttpError.dart';
@@ -10,7 +10,7 @@ import 'RefreshTokenRepository.dart';
 
 class RefreshTokenInterceptor extends InterceptorsWrapper {
   final responseCodeRefreshToken = [401, 403];
-  late final Client _client;
+  late final HttpClient _client;
   late final RefreshTokenRepository _refreshTokenRepository;
 
   RefreshTokenInterceptor(this._client, this._refreshTokenRepository);
