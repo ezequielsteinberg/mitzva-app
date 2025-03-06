@@ -4,6 +4,8 @@ import 'package:flutter_riverpod/src/consumer.dart';
 import 'package:template/presentation/base/core/base_stateless_screen.dart';
 
 class SettingsScreen extends BaseStatelessScreen {
+  SettingsScreen({super.key});
+
   @override
   Widget buildView(BuildContext context, WidgetRef ref) {
     return Container();

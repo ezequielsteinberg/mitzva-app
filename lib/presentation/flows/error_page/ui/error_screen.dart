@@ -8,7 +8,7 @@ class ErrorScreen extends BaseStatelessScreen {
   final Exception? error;
   late String message;
 
-  ErrorScreen({
+  ErrorScreen({super.key, 
     this.error,
   }) {
     if (error != null) {

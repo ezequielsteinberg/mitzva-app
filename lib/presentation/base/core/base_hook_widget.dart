@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 abstract class BaseHookWidget extends HookConsumerWidget {
-  BaseHookWidget({
+  const BaseHookWidget({
     super.key,
   });
 
