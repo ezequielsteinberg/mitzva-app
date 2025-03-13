@@ -17,7 +17,7 @@ plugins {
 android {
     namespace = "com.example.template"
     compileSdk = flutter.compileSdkVersion
-    ndkVersion = flutter.ndkVersion
+    ndkVersion = "26.3.11579264"
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
@@ -63,7 +63,7 @@ android {
                 name = "app_name",
                 value = "Prod template"
             )
-            applicationId = "com.example.template"
+            applicationId = "com.example.template.prod"
         }
         create("staging") {
             dimension = "default"
@@ -74,7 +74,7 @@ android {
                 name = "app_name",
                 value = "Stg template"
             )
-            applicationId = "com.example.template.staging"
+            applicationId = "com.example.template.stg"
             versionNameSuffix = "-staging"
         }
         create("development") {
@@ -86,7 +86,7 @@ android {
                 name = "app_name",
                 value = "Dev template"
             )
-            applicationId = "com.example.template.development"
+            applicationId = "com.example.template.dev"
             versionNameSuffix = "-development"
         }
     }
