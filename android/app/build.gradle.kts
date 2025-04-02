@@ -1,3 +1,13 @@
+
+val prodVersionCode = project.property("prodVersionCode").toString().toInt()
+val prodVersionName = project.property("prodVersionName").toString()
+
+val stgVersionCode = project.property("stgVersionCode").toString().toInt()
+val stgVersionName = project.property("stgVersionName").toString()
+
+val devVersionCode = project.property("devVersionCode").toString().toInt()
+val devVersionName = project.property("devVersionName").toString()
+
 plugins {
     id("com.android.application")
     id("kotlin-android")
@@ -25,15 +35,59 @@ android {
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
-        versionCode = flutter.versionCode
-        versionName = flutter.versionName
     }
 
     buildTypes {
+        debug {
+            isMinifyEnabled = false
+        }
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
+        }
+    }
+
+    flavorDimensions += "default"
+
+    productFlavors {
+        create("production") {
+            dimension = "default"
+            versionCode = prodVersionCode
+            versionName = prodVersionName
+            resValue(
+                type = "string",
+                name = "app_name",
+                value = "Prod template"
+            )
+            applicationId = "com.example.template.prod"
+        }
+        create("staging") {
+            dimension = "default"
+            versionCode = stgVersionCode
+            versionName = stgVersionName
+            resValue(
+                type = "string",
+                name = "app_name",
+                value = "Stg template"
+            )
+            applicationId = "com.example.template.stg"
+            versionNameSuffix = "-staging"
+        }
+        create("development") {
+            dimension = "default"
+            versionCode = devVersionCode
+            versionName = devVersionName
+            resValue(
+                type = "string",
+                name = "app_name",
+                value = "Dev template"
+            )
+            applicationId = "com.example.template.dev"
+            versionNameSuffix = "-development"
         }
     }
 }
