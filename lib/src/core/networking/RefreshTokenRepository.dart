@@ -2,6 +2,7 @@ import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:template/config/networking/http_client.dart';
+import 'package:template/domain/entities/photo.dart';
 import 'package:template/domain/managers/preferences_manager.dart';
 import 'package:template/infraestructure/managers/preferences_manager_impl.dart';
 
