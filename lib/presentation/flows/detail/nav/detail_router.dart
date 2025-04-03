@@ -16,9 +16,8 @@ class DetailRouter {
         if (id != null) {
           return MaterialPage<void>(
             key: state.pageKey,
-            child: DetailScreen(
-              id: int.parse(id),
-            ),
+            child: DetailScreen(id: int.parse(id)),
+            name: detailRouteName,
           );
         } else {
           return ErrorNav.getErrorPage(exception: null);
