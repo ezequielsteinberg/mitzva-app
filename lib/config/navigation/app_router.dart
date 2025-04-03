@@ -1,5 +1,6 @@
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:template/config/navigation/tracking_navigation_observer.dart';
 import 'package:template/presentation/flows/detail/nav/detail_router.dart';
 import 'package:template/presentation/flows/error_page/nav/error_router.dart';
 import 'package:template/presentation/flows/home/nav/home_router.dart';
@@ -9,24 +10,21 @@ class AppRouter {
 
   AppRouter({required this.ref});
 
-  final router = GoRouter(
+  GoRouter getRouter() => GoRouter(
     debugLogDiagnostics: true,
+    observers: [TrackingNavigatorObserver(ref: ref)],
     routes: [
       GoRoute(
         path: '/',
-        redirect: (context, state) => state.namedLocation(
-          HomeRouter.homeRouteName,
-        ),
+        redirect:
+            (context, state) => state.namedLocation(HomeRouter.homeRouteName),
       ),
       HomeRouter.getRoute(),
       DetailRouter.getRoute(),
     ],
-    errorPageBuilder: (context, state) => ErrorNav.getErrorPage(
-      exception: state.error,
-    ),
+    errorPageBuilder:
+        (context, state) => ErrorNav.getErrorPage(exception: state.error),
   );
 }
 
-final appRouterProvider = Provider(
-  (ref) => AppRouter(ref: ref),
-);
+final appRouterProvider = Provider((ref) => AppRouter(ref: ref));
