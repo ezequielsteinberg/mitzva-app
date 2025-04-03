@@ -22,11 +22,9 @@ abstract class BaseStateNotifier<S, A> extends StateNotifier<S> {
             value.call(error);
           },
           isNull: () => {},
-        )
+        ),
       },
-      (successResponse) => {
-        onSuccess.call(successResponse),
-      },
+      (successResponse) => {onSuccess.call(successResponse)},
     );
   }
 
