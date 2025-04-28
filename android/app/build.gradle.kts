@@ -30,7 +30,7 @@ android {
 
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "com.example.template"
+        applicationId = "com.thinkup.template"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
@@ -63,7 +63,7 @@ android {
                 name = "app_name",
                 value = "Prod template"
             )
-            applicationId = "com.example.template.prod"
+            applicationId = "com.thinkup.template"
         }
         create("staging") {
             dimension = "default"
@@ -74,7 +74,7 @@ android {
                 name = "app_name",
                 value = "Stg template"
             )
-            applicationId = "com.example.template.stg"
+            applicationId = "com.thinkup.template.stg"
             versionNameSuffix = "-staging"
         }
         create("development") {
@@ -86,7 +86,7 @@ android {
                 name = "app_name",
                 value = "Dev template"
             )
-            applicationId = "com.example.template.dev"
+            applicationId = "com.thinkup.template.dev"
             versionNameSuffix = "-development"
         }
     }

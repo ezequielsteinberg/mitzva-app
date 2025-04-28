@@ -1,8 +1,9 @@
 import 'package:dartz/dartz.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:template/presentation/base/content_state/content_state_provider.dart';
-import 'package:template/src/core/extensions/DynamicExtensions.dart';
-import 'package:template/src/core/networking/HttpError.dart';
+import 'package:template/shared/extensions/DynamicExtensions.dart';
+import 'package:template/config/networking/error/http_error.dart'
+    show HttpError;
 
 abstract class BaseStateNotifier<S, A> extends StateNotifier<S> {
   late Ref ref;

@@ -1,6 +1,12 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart'
+    show
+        AndroidOptions,
+        FlutterSecureStorage,
+        IOSOptions,
+        KeychainAccessibility;
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:mixpanel_flutter/mixpanel_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -25,6 +31,12 @@ void main() async {
     _setupRiverpod(
       easyLocalization: _setupEasyLocalization(app: const MyApp()),
       sharedPreferences: sharedPreferences,
+      secureStorage: FlutterSecureStorage(
+        aOptions: const AndroidOptions(encryptedSharedPreferences: true),
+        iOptions: const IOSOptions(
+          accessibility: KeychainAccessibility.first_unlock,
+        ),
+      ),
       mixPanel: mixPanel,
     ),
   );
@@ -37,7 +49,6 @@ Future<void> _setupEnviroment() async {
 }
 
 Future<Mixpanel> _setupMixPanel() async {
-  final mixPanelKey = dotenv.env['MIX_PANEL_KEY'] as String;
   return await Mixpanel.init(
     dotenv.env['MIX_PANEL_KEY'] as String,
     trackAutomaticEvents: false,
@@ -49,11 +60,13 @@ Widget _setupRiverpod({
   required Widget easyLocalization,
   required SharedPreferences sharedPreferences,
   required Mixpanel mixPanel,
+  required FlutterSecureStorage secureStorage,
 }) {
   return ProviderScope(
     observers: [Logger()],
     overrides: [
       sharedPreferencesProvider.overrideWithValue(sharedPreferences),
+      secureStorageProvider.overrideWithValue(secureStorage),
       mixPanelProvider.overrideWithValue(mixPanel),
     ],
     child: easyLocalization,

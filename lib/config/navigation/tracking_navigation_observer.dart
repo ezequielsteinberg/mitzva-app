@@ -13,10 +13,7 @@ class TrackingNavigatorObserver extends NavigatorObserver {
       final tracker = ref.read(trackEventUseCase);
       tracker.trackEvent(
         eventName: "screen_view",
-        data: {
-          "screen": screenName.toLowerCase(),
-          "action": action.toUpperCase(),
-        },
+        data: {"screen": screenName.toLowerCase()},
       );
     }
   }
