@@ -3,20 +3,14 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:template/domain/entities/photo.dart';
 
-import '../../src/core/ui_system/AppColors.dart';
-import '../../src/core/ui_system/AppDimens.dart';
-import '../../src/core/ui_system/AppImages.dart';
-import '../../src/core/ui_system/AppTextStyles.dart';
+import '../base/theme/app_dimens.dart';
+import '../base/theme/app_images.dart';
 
 class PhotoCardWidget extends StatelessWidget {
   late Photo _photo;
   Function(Photo)? _onClick;
 
-  PhotoCardWidget({
-    super.key,
-    required Photo photo,
-    Function(Photo)? onClick,
-  }) {
+  PhotoCardWidget({super.key, required Photo photo, Function(Photo)? onClick}) {
     _photo = photo;
     _onClick = onClick;
   }
@@ -27,19 +21,19 @@ class PhotoCardWidget extends StatelessWidget {
       children: [
         Material(
           child: InkWell(
-            highlightColor: AppColors.green,
+            highlightColor: Theme.of(context).colorScheme.primary,
             onTap: () => _onClick?.call(_photo),
             child: Card(
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(AppDimens.smallMargin),
               ),
               elevation: AppDimens.elevationMedium,
-              shadowColor: AppColors.shadow,
+              shadowColor: Theme.of(context).colorScheme.primary,
               child: Column(
                 children: [
                   _buildImage(),
-                  _buildPhotoTitle(),
-                  _buildAlbum(),
+                  PhotoTitleWidget(photo: _photo),
+                  _AlbumWidget(photo: _photo),
                 ],
               ),
             ),
@@ -61,29 +55,38 @@ class PhotoCardWidget extends StatelessWidget {
         width: double.infinity,
         image: NetworkImage(_photo.url, scale: 1),
         placeholder: imagePlaceholder,
-        imageErrorBuilder: (context, error, _) => Container(
-          child: notPhoto,
-        ),
+        imageErrorBuilder: (context, error, _) => Container(child: notPhoto),
         fit: BoxFit.cover,
       ),
     );
   }
+}
 
-  Widget _buildPhotoTitle() {
+class PhotoTitleWidget extends StatelessWidget {
+  const PhotoTitleWidget({super.key, required Photo photo}) : _photo = photo;
+
+  final Photo _photo;
+
+  @override
+  Widget build(BuildContext context) {
     return Container(
       alignment: Alignment.bottomLeft,
       margin: const EdgeInsets.symmetric(
         horizontal: AppDimens.smallMargin,
         vertical: AppDimens.mediumMargin,
       ),
-      child: SecondTitle(
-        _photo.title,
-        textAlign: TextAlign.start,
-      ),
+      child: Text(_photo.title, style: Theme.of(context).textTheme.titleMedium),
     );
   }
+}
 
-  Widget _buildAlbum() {
+class _AlbumWidget extends StatelessWidget {
+  const _AlbumWidget({super.key, required Photo photo}) : _photo = photo;
+
+  final Photo _photo;
+
+  @override
+  Widget build(BuildContext context) {
     return Container(
       alignment: Alignment.bottomLeft,
       margin: const EdgeInsets.only(
@@ -93,25 +96,19 @@ class PhotoCardWidget extends StatelessWidget {
       ),
       child: Row(
         children: [
-          SecondText(
-            'album'.tr(
-              args: [
-                _photo.albumId.toString(),
-              ],
-            ),
+          Text(
+            'album'.tr(args: [_photo.albumId.toString()]),
+            style: Theme.of(context).textTheme.bodyMedium,
           ),
           Expanded(
             child: Container(
               alignment: Alignment.bottomRight,
               child: ZoomIn(
                 delay: const Duration(milliseconds: 250),
-                child: const Icon(
-                  Icons.photo_camera_outlined,
-                  color: AppColors.orangeAccent,
-                ),
+                child: Icon(Icons.photo_camera_outlined),
               ),
             ),
-          )
+          ),
         ],
       ),
     );

@@ -7,7 +7,7 @@ import 'package:template/presentation/base/core/base_hook_widget.dart';
 import 'package:template/presentation/base/core/base_stateful_widget.dart';
 import 'package:template/presentation/flows/home/providers/home_provider.dart';
 import 'package:template/presentation/shared/photo_card_widget.dart';
-import 'package:template/src/core/ui_system/AppDimens.dart';
+import 'package:template/presentation/base/theme/app_dimens.dart';
 
 class HomeScreen extends StatefulHookConsumerWidget {
   const HomeScreen({super.key});

@@ -8,17 +8,12 @@ import 'package:template/presentation/base/core/base_hook_widget.dart';
 import 'package:template/presentation/base/core/base_stateful_widget.dart';
 import 'package:template/presentation/flows/detail/providers/detail_provider.dart';
 import 'package:template/presentation/shared/photo_card_widget.dart';
-import 'package:template/src/core/ui_system/AppColors.dart';
-import 'package:template/src/core/ui_system/AppDimens.dart';
-import 'package:template/src/core/ui_system/AppTextStyles.dart';
+import 'package:template/presentation/base/theme/app_dimens.dart';
 
 class DetailScreen extends StatefulHookConsumerWidget {
   late int id;
 
-  DetailScreen({
-    super.key,
-    required this.id,
-  });
+  DetailScreen({super.key, required this.id});
 
   @override
   ConsumerState<ConsumerStatefulWidget> createState() => _DetailScreenState();
@@ -27,36 +22,29 @@ class DetailScreen extends StatefulHookConsumerWidget {
 class _DetailScreenState extends BaseStatefulWidget<DetailScreen> {
   @override
   void initState() {
-    runAfterPostFrameCallback(
-      () {
-        ref.read(detailProvider.notifier).init(id: widget.id);
-      },
-    );
+    runAfterPostFrameCallback(() {
+      ref.read(detailProvider.notifier).init(id: widget.id);
+    });
     super.initState();
   }
 
   @override
   Widget buildView(BuildContext context) {
     final photo = ref.watch(
-      detailProvider.select(
-        (selector) => selector.photo,
-      ),
+      detailProvider.select((selector) => selector.photo),
     );
 
     return SafeArea(
       child: ContentStateWidget(
         appBar: AppBar(
-          title: AppBarText(
+          title: Text(
             'detail_title'.tr(),
+            style: TextTheme.of(context).titleLarge,
           ),
-          backgroundColor: AppColors.background,
           elevation: AppDimens.elevationMin,
           automaticallyImplyLeading: false,
           leading: GestureDetector(
-            child: const Icon(
-              Icons.arrow_back,
-              color: Colors.black,
-            ),
+            child: const Icon(Icons.arrow_back, color: Colors.black),
             onTap: () {
               GoRouter.of(context).pop();
             },
@@ -71,19 +59,13 @@ class _DetailScreenState extends BaseStatefulWidget<DetailScreen> {
 class _DetailContent extends BaseHookWidget {
   final Photo photo;
 
-  _DetailContent({
-    required this.photo,
-  });
+  _DetailContent({required this.photo});
 
   @override
   Widget buildView(BuildContext context, WidgetRef ref) {
     return Column(
       mainAxisSize: MainAxisSize.max,
-      children: [
-        PhotoCardWidget(
-          photo: photo,
-        ),
-      ],
+      children: [PhotoCardWidget(photo: photo)],
     );
   }
 }

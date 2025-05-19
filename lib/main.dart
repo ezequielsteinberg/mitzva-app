@@ -12,8 +12,10 @@ import 'package:mixpanel_flutter/mixpanel_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:template/config/navigation/app_router.dart';
 import 'package:template/config/tracking/mix_panel_utils.dart';
+import 'package:template/config/translate/remote_config_asset_loader.dart';
 import 'package:template/infraestructure/managers/preferences_manager_impl.dart';
-import 'package:template/src/core/Logger.dart';
+import 'package:template/presentation/base/theme/theme_data.dart'
+    show themeDataProvider;
 import 'package:flutter/foundation.dart' show kReleaseMode;
 
 const _TRANSLATIONS_PATH = 'assets/translations';
@@ -63,7 +65,7 @@ Widget _setupRiverpod({
   required FlutterSecureStorage secureStorage,
 }) {
   return ProviderScope(
-    observers: [Logger()],
+    observers: [],
     overrides: [
       sharedPreferencesProvider.overrideWithValue(sharedPreferences),
       secureStorageProvider.overrideWithValue(secureStorage),
@@ -87,6 +89,7 @@ class MyApp extends HookConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final theme = ref.watch(themeDataProvider);
     return MaterialApp.router(
       routerConfig: ref.watch(appRouterProvider).getRouter(),
       debugShowCheckedModeBanner: !kReleaseMode,
@@ -94,7 +97,7 @@ class MyApp extends HookConsumerWidget {
       supportedLocales: context.supportedLocales,
       locale: context.locale,
       title: 'title'.tr(),
-      theme: ThemeData(primarySwatch: Colors.blue),
+      theme: theme,
     );
   }
 }
