@@ -10,13 +10,13 @@ class HomeRouter {
     return GoRoute(
       name: homeRouteName,
       path: '/Home',
-      pageBuilder: (context, state) => MaterialPage<void>(
-        key: state.pageKey,
-        child: HomeScreen(),
-      ),
-      routes: [
-        SettingsRouter.getRoute(),
-      ],
+      pageBuilder:
+          (context, state) => MaterialPage<void>(
+            key: state.pageKey,
+            child: HomeScreen(),
+            name: homeRouteName,
+          ),
+      routes: [SettingsRouter.getRoute()],
     );
   }
 }

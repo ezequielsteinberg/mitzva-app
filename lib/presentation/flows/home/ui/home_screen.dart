@@ -7,26 +7,21 @@ import 'package:template/presentation/base/core/base_hook_widget.dart';
 import 'package:template/presentation/base/core/base_stateful_widget.dart';
 import 'package:template/presentation/flows/home/providers/home_provider.dart';
 import 'package:template/presentation/shared/photo_card_widget.dart';
-import 'package:template/src/core/ui_system/AppDimens.dart';
+import 'package:template/presentation/base/theme/app_dimens.dart';
 
 class HomeScreen extends StatefulHookConsumerWidget {
-  const HomeScreen({
-    super.key,
-  });
+  const HomeScreen({super.key});
 
   @override
   ConsumerState<ConsumerStatefulWidget> createState() => _HomeScreenState();
 }
 
 class _HomeScreenState extends BaseStatefulWidget<HomeScreen> {
-
   @override
   void initState() {
-    runAfterPostFrameCallback(
-      () {
-        ref.read(homeProvider.notifier).init();
-      },
-    );
+    runAfterPostFrameCallback(() {
+      ref.read(homeProvider.notifier).init();
+    });
 
     super.initState();
   }
@@ -34,14 +29,14 @@ class _HomeScreenState extends BaseStatefulWidget<HomeScreen> {
   @override
   Widget buildView(BuildContext context) {
     final photos = ref.watch(
-      homeProvider.select(
-        (selector) => selector.photos,
-      ),
+      homeProvider.select((selector) => selector.photos),
     );
-
+    final size = MediaQuery.of(context).size;
     return ContentStateWidget(
-      child: _ListPhoto(
-        photos: photos,
+      child: SizedBox(
+        width: size.width,
+        height: size.height,
+        child: _ListPhoto(photos: photos),
       ),
     );
   }

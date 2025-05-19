@@ -1,14 +1,13 @@
 import 'package:dio/dio.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:template/config/networking/interceptors/header_interceptor.dart';
 import 'package:template/infraestructure/managers/environmet_manager_impl.dart';
 import 'package:flutter/foundation.dart' show kReleaseMode;
 
-import '../../src/core/networking/HeaderInterceptor.dart';
-
 class HttpClient {
   Ref ref;
-  final int _connectTimeOut = 30;
-  final int _receiveTimeOut = 30;
+  final int _connectTimeOut = 60;
+  final int _receiveTimeOut = 60;
   late Dio dio;
 
   HttpClient({
@@ -24,10 +23,7 @@ class HttpClient {
     dio.interceptors.add(headerInterceptor);
     if (!kReleaseMode) {
       dio.interceptors.add(
-        LogInterceptor(
-          requestBody: true,
-          responseBody: true,
-        ),
+        LogInterceptor(requestBody: true, responseBody: true),
       );
     }
   }

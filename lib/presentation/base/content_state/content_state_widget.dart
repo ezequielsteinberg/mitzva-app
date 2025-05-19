@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:template/presentation/base/content_state/content_state_provider.dart';
 import 'package:template/presentation/base/loading/Loading.dart';
-import 'package:template/src/core/ui_system/AppColors.dart';
 
 class ContentStateWidget extends HookConsumerWidget {
   final Widget child;
@@ -24,28 +23,30 @@ class ContentStateWidget extends HookConsumerWidget {
     final state = ref.watch(contentStateNotifierProvider);
     final size = MediaQuery.of(context).size;
     return Scaffold(
-      appBar: _canShowContent(state: state) || showAppBarWithLoadingState
-          ? appBar
-          : null,
-      body: Container(
-        color: AppColors.white,
-        width: size.width,
-        height: size.height,
-        child: Stack(
-          children: [
-            if (state == ContentState.loading) customLoading ?? const Loading(),
-            if (_canShowContent(state: state))
-              FadeIn(
-                duration: const Duration(milliseconds: 350),
-                delay: const Duration(milliseconds: 150),
-                child: child,
-              ),
-            if (state == ContentState.loadingOverlay)
-              SizedBox(
-                width: size.width,
-                height: size.height,
-              ),
-          ],
+      backgroundColor: Theme.of(context).colorScheme.onPrimary,
+      appBar:
+          _canShowContent(state: state) || showAppBarWithLoadingState
+              ? appBar
+              : null,
+      body: SafeArea(
+        child: Container(
+          color: Theme.of(context).colorScheme.onPrimary,
+          width: size.width,
+          height: size.height,
+          child: Stack(
+            children: [
+              if (state == ContentState.loading)
+                customLoading ?? const Loading(),
+              if (_canShowContent(state: state))
+                FadeIn(
+                  duration: const Duration(milliseconds: 350),
+                  delay: const Duration(milliseconds: 150),
+                  child: child,
+                ),
+              if (state == ContentState.loadingOverlay)
+                SizedBox(width: size.width, height: size.height),
+            ],
+          ),
         ),
       ),
     );
