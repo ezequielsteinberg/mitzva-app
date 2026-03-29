@@ -1,9 +1,8 @@
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:template/config/navigation/tracking_navigation_observer.dart';
-import 'package:template/presentation/flows/detail/nav/detail_router.dart';
 import 'package:template/presentation/flows/error_page/nav/error_router.dart';
-import 'package:template/presentation/flows/home/nav/home_router.dart';
+import 'package:template/presentation/flows/mesa/nav/mesa_router.dart';
 
 class AppRouter {
   final Ref ref;
@@ -17,10 +16,9 @@ class AppRouter {
       GoRoute(
         path: '/',
         redirect:
-            (context, state) => state.namedLocation(HomeRouter.homeRouteName),
+            (context, state) => state.namedLocation(MesaRouter.mesaRouteName),
       ),
-      HomeRouter.getRoute(),
-      DetailRouter.getRoute(),
+      MesaRouter.getRoute(),
     ],
     errorPageBuilder:
         (context, state) => ErrorNav.getErrorPage(exception: state.error),

@@ -81,7 +81,7 @@ class PhotoTitleWidget extends StatelessWidget {
 }
 
 class _AlbumWidget extends StatelessWidget {
-  const _AlbumWidget({super.key, required Photo photo}) : _photo = photo;
+  const _AlbumWidget({required Photo photo}) : _photo = photo;
 
   final Photo _photo;
 
